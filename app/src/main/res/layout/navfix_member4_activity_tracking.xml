@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/navfix_background"
+    android:padding="18dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="FICT Block N"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/navfix_dark" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="UTAR Kampar  ·  NavFix"
+        android:textSize="12sp"
+        android:textColor="@color/navfix_muted"
+        android:layout_marginBottom="15dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:gravity="center_vertical"
+        android:paddingStart="15dp"
+        android:background="@drawable/navfix_member4_header"
+        android:text="Report Tracking"
+        android:textColor="@color/navfix_white"
+        android:textStyle="bold"
+        android:textSize="21sp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="14dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:orientation="vertical"
+                android:background="@drawable/navfix_member4_card">
+
+                <TextView
+                    android:id="@+id/navfix_tracking_id"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Report"
+                    android:textStyle="bold"
+                    android:textSize="21sp"
+                    android:textColor="@color/navfix_dark" />
+
+                <TextView
+                    android:id="@+id/navfix_tracking_room"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Room · Facility"
+                    android:textColor="@color/navfix_muted" />
+
+                <TextView
+                    android:id="@+id/navfix_tracking_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:padding="8dp"
+                    android:text="Pending"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/navfix_tracking_issue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Issue type"
+                    android:textColor="@color/navfix_dark" />
+
+                <TextView
+                    android:id="@+id/navfix_tracking_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Description"
+                    android:textColor="@color/navfix_muted" />
+
+                <TextView
+                    android:id="@+id/navfix_tracking_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textSize="12sp"
+                    android:text="Submitted"
+                    android:textColor="@color/navfix_muted" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="12dp"
+                android:text="Status history"
+                android:textSize="19sp"
+                android:textColor="@color/navfix_dark"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/navfix_tracking_timeline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/navfix_tracking_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Refresh Status"
+        android:textAllCaps="false" />
+
+    <Button
+        android:id="@+id/navfix_tracking_back"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back to My Reports"
+        android:textAllCaps="false" />
+</LinearLayout>

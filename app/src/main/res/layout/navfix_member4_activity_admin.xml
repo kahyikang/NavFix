@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/navfix_background"
+    android:padding="18dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Admin · Report Status"
+        android:textSize="21sp"
+        android:textColor="@color/navfix_navy"
+        android:textStyle="bold" />
+    <TextView
+        android:id="@+id/navfix_admin_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Checking administrator permission..."
+        android:layout_marginTop="8dp"
+        android:textColor="@color/navfix_muted" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <LinearLayout
+            android:id="@+id/navfix_admin_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="10dp" />
+    </ScrollView>
+    <Button
+        android:id="@+id/navfix_admin_refresh"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Refresh"
+        android:textAllCaps="false" />
+</LinearLayout>
