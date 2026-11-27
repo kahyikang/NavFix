@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import my.edu.utar.navfix.R;
+import my.edu.utar.navfix.data.ReportStore;
 import my.edu.utar.navfix.data.RoomRepository;
 import my.edu.utar.navfix.model.Room;
 
@@ -19,13 +20,14 @@ public class RoomActivity extends AppCompatActivity {
         setContentView(R.layout.activity_room);
 
         code = getIntent().getStringExtra("room_code");
-        if (code == null) code = "NF-001";
+        if (code == null) code = "NF-002";
         view = findViewById(R.id.roomView);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        ReportStore.refresh(this);
         Room room = RoomRepository.get(code);
         if (room == null) { finish(); return; }
 

@@ -1,12 +1,19 @@
 package my.edu.utar.navfix.data;
 
+import android.content.Context;
 import java.util.HashSet;
 import java.util.Set;
 
 public class ReportStore {
     private static final Set<String> reported = new HashSet<>();
 
-    public static void markReported(String facilityId) { reported.add(facilityId); }
+    // Reload "not working" facility IDs from the database
+    public static void refresh(Context context) {
+        reported.clear();
+        reported.addAll(AppDatabase.get(context).reportDao().submittedFacilityIds());
+    }
 
-    public static boolean isReported(String facilityId) { return reported.contains(facilityId); }
+    public static boolean isReported(String facilityId) {
+        return reported.contains(facilityId);
+    }
 }
