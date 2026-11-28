@@ -26,9 +26,6 @@ public class RoomRepository {
         addFirst();
 
         // TODO: replace with real counts from the Report an Issue module
-        ISSUES.put("N003", 1);
-        ISSUES.put("N109", 1);
-        ISSUES.put("NF-001", 1);
     }
 
     private static void addGround() {
@@ -200,6 +197,11 @@ public class RoomRepository {
     public static int getIssueCount(String id) {
         Integer n = ISSUES.get(id);
         return n == null ? 0 : n;
+    }
+
+    public static void setIssueCounts(java.util.Map<String, Integer> counts) {
+        ISSUES.clear();
+        ISSUES.putAll(counts);
     }
 
     /** Matches room code, name or lecturer name (case-insensitive); sorted by floor then code. */

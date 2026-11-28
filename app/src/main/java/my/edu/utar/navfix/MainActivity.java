@@ -31,8 +31,10 @@ import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import my.edu.utar.navfix.ui.RoomActivity;
+import my.edu.utar.navfix.member4.data.ReportsRepository;
 
 /** Home screen: search, floor switch, interactive floor map, floor overview and room details. */
 public class MainActivity extends AppCompatActivity {
@@ -116,6 +118,22 @@ public class MainActivity extends AppCompatActivity {
         showFloor(0);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        ReportsRepository.get(this).getRoomOpenCounts(
+                new ReportsRepository.Callback<Map<String, Integer>>() {
+                    @Override
+                    public void onSuccess(Map<String, Integer> counts) {
+                        RoomRepository.setIssueCounts(counts);
+                        mapView.invalidate();
+                    }
+
+                    @Override
+                    public void onError(String message) { /* offline: keep the current dots */ }
+                });
+    }
+
     // ---------- floors & search ----------
     private void showFloor(int floor) {
         btnGround.setChecked(floor == 0);
@@ -193,7 +211,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // ---------- room details bottom sheet ----------
-
     private void showRoomSheet(Room room) {
         if (sheet != null) sheet.dismiss();
         mapView.setSelected(room.id);
@@ -219,7 +236,7 @@ public class MainActivity extends AppCompatActivity {
         });
         v.findViewById(R.id.btn_report_issue).setOnClickListener(b -> {
             sheet.dismiss();
-            RoomActivity.open(this, room.id);
+            RoomActivity.open(this, room.id, room.name);
         });
 
         sheet = new BottomSheetDialog(this);

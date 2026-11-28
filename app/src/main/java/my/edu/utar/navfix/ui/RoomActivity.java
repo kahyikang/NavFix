@@ -18,17 +18,19 @@ import my.edu.utar.navfix.model.Room;
 public class RoomActivity extends AppCompatActivity {
 
     private String code;
+    private String name;
     private RoomLayoutView view;
 
     // Homepage calls this with room.id
-    public static void open(Context c, String roomId) {
-        if (RoomRepository.get(roomId) == null) {
+    public static void open(Context c, String roomId, String roomName) {
+        if (!RoomRepository.hasLayout(roomId)) {
             Toast.makeText(c, "The facility map for " + roomId + " is not available yet",
                     Toast.LENGTH_SHORT).show();
             return;
         }
         Intent i = new Intent(c, RoomActivity.class);
         i.putExtra("room_code", roomId);
+        i.putExtra("room_name", roomName);
         c.startActivity(i);
     }
 
@@ -39,6 +41,7 @@ public class RoomActivity extends AppCompatActivity {
 
         code = getIntent().getStringExtra("room_code");
         if (code == null) code = "N109";
+        name = getIntent().getStringExtra("room_name");
         view = findViewById(R.id.roomView);
     }
 
@@ -70,7 +73,7 @@ public class RoomActivity extends AppCompatActivity {
     }
 
     private void showRoom() {
-        Room room = RoomRepository.get(code);
+        Room room = RoomRepository.get(code, name);
         if (room == null) { finish(); return; }
 
         ((TextView) findViewById(R.id.tvRoomCode)).setText(room.code);
