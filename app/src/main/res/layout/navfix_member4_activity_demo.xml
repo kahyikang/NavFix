@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navfix_background">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="22dp"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="NavFix · Member 4 Test Menu"
+            android:textSize="22sp"
+            android:textColor="@color/navfix_navy"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/navfix_demo_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="15dp"
+            android:text="Developer screen. Not part of the final navigation UI."
+            android:textColor="@color/navfix_muted" />
+        <Button android:id="@+id/navfix_demo_reports" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Open My Reports" android:textAllCaps="false" />
+        <Button android:id="@+id/navfix_demo_add" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Submit Sample Report" android:textAllCaps="false" />
+        <Button android:id="@+id/navfix_demo_draft" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save Sample Draft" android:textAllCaps="false" />
+        <Button android:id="@+id/navfix_demo_drafts" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="View and Delete Drafts" android:textAllCaps="false" />
+        <Button android:id="@+id/navfix_demo_counts" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Test Room Condition Counts" android:textAllCaps="false" />
+        <Button android:id="@+id/navfix_demo_login" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sign In (Live Mode)" android:textAllCaps="false" />
+        <Button android:id="@+id/navfix_demo_admin" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Open Admin Status Tester" android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>

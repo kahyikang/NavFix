@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -14,21 +16,18 @@
 
         <activity
             android:name=".MainActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.RoomActivity"
-            android:exported="true">
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.ReportFormActivity"
-            android:exported="false" />
+        <!-- Member 3 (you) -->
+        <activity android:name=".ui.RoomActivity" android:exported="false" />
+        <activity android:name=".ui.ReportFormActivity" android:exported="false" />
+        <activity android:name=".ui.MyReportsActivity" android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -40,6 +39,12 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-    </application>
+        <!-- Member 4 -->
+        <activity android:name=".member4.ui.MyReportsActivity" android:exported="false" />
+        <activity android:name=".member4.ui.ReportTrackingActivity" android:exported="false" />
+        <activity android:name=".member4.ui.Member4DemoActivity" android:exported="false" />
+        <activity android:name=".member4.ui.AdminReportsActivity" android:exported="false" />
+        <activity android:name=".member4.ui.SignInActivity" android:exported="false" />
 
+    </application>
 </manifest>
