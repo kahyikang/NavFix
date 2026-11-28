@@ -146,7 +146,7 @@ public class RoomRepository {
                 0.817f, 0.845f, 0.183f, 0.090f));
 
         for (Facility f : list) f.notWorking = ReportStore.isReported(f.id);
-        return new Room("NFT 5", "Female WC", R.drawable.femalewc, list);
+        return new Room(r, "Female WC", R.drawable.femalewc, list);
     }
 
     private static void addSeat(List<Facility> list, String room, int seat, float x, float y) {

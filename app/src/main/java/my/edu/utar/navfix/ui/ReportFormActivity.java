@@ -4,6 +4,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.*;
+import android.content.Intent;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -21,6 +22,9 @@ import my.edu.utar.navfix.R;
 import my.edu.utar.navfix.data.AppDatabase;
 import my.edu.utar.navfix.data.Report;
 import my.edu.utar.navfix.data.ReportDao;
+import my.edu.utar.navfix.member4.auth.SessionManager;
+import my.edu.utar.navfix.member4.data.ReportsRepository;
+import my.edu.utar.navfix.member4.ui.SignInActivity;
 
 public class ReportFormActivity extends AppCompatActivity {
 
@@ -114,13 +118,56 @@ public class ReportFormActivity extends AppCompatActivity {
                 etDescription.setError("Please describe the issue");
                 return;
             }
-            save("SUBMITTED");   // TODO: also send to the shared backend
-            Toast.makeText(this, "Report submitted", Toast.LENGTH_SHORT).show();
-            finish();
+            if (!SessionManager.get().isSignedIn()) {
+                Toast.makeText(this, "Please sign in first", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, SignInActivity.class));
+                return;
+            }
+            Button btn = (Button) v;
+            btn.setEnabled(false);
+            btn.setText("Submitting...");
+
+            Report local = save("DRAFT");   // keep a local copy first so nothing is lost
+
+            // Member 4's report model (full name, because both classes are called Report)
+            my.edu.utar.navfix.member4.model.Report remote =
+                    new my.edu.utar.navfix.member4.model.Report();
+            remote.roomId = roomCode;
+            remote.facilityId = facilityId;
+            remote.facilityName = facilityLabel;
+            remote.issueType = local.issueType;
+            remote.description = local.description;
+
+            // A FileProvider URI, so Member 4's uploader can read the type and bytes
+            Uri photoUri = null;
+            if (local.photoPath != null) {
+                photoUri = FileProvider.getUriForFile(this,
+                        getPackageName() + ".fileprovider", new File(local.photoPath));
+            }
+
+            ReportsRepository.get(this).submitReport(remote, photoUri,
+                    new ReportsRepository.Callback<my.edu.utar.navfix.member4.model.Report>() {
+                        @Override
+                        public void onSuccess(my.edu.utar.navfix.member4.model.Report created) {
+                            local.status = "SUBMITTED";
+                            dao.update(local);
+                            Toast.makeText(ReportFormActivity.this, "Report submitted",
+                                    Toast.LENGTH_SHORT).show();
+                            finish();
+                        }
+
+                        @Override
+                        public void onError(String message) {
+                            Toast.makeText(ReportFormActivity.this,
+                                    "Submit failed, kept as draft: " + message, Toast.LENGTH_LONG).show();
+                            btn.setEnabled(true);
+                            btn.setText("Submit");
+                        }
+                    });
         });
     }
 
-    private void save(String status) {
+    private Report save(String status) {
         Report r = (draft != null) ? draft : new Report();
         r.roomCode = roomCode;
         r.roomName = roomName;
@@ -132,8 +179,10 @@ public class ReportFormActivity extends AppCompatActivity {
         r.status = status;
         r.createdAt = System.currentTimeMillis();
 
-        if (draft != null) dao.update(r);   // a draft becomes the submitted report
-        else dao.insert(r);
+        if (draft != null) dao.update(r);
+        else r.id = (int) dao.insert(r);
+        draft = r;
+        return r;
     }
 
     private void showPhoto() {

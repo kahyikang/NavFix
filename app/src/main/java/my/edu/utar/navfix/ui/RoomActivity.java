@@ -1,12 +1,18 @@
 package my.edu.utar.navfix.ui;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import my.edu.utar.navfix.R;
 import my.edu.utar.navfix.data.ReportStore;
 import my.edu.utar.navfix.data.RoomRepository;
+import my.edu.utar.navfix.member4.data.ReportsRepository;
 import my.edu.utar.navfix.model.Room;
 
 public class RoomActivity extends AppCompatActivity {
@@ -14,20 +20,59 @@ public class RoomActivity extends AppCompatActivity {
     private String code;
     private RoomLayoutView view;
 
+    // Homepage calls this with room.id
+    public static void open(Context c, String roomId) {
+        if (RoomRepository.get(roomId) == null) {
+            Toast.makeText(c, "The facility map for " + roomId + " is not available yet",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent i = new Intent(c, RoomActivity.class);
+        i.putExtra("room_code", roomId);
+        c.startActivity(i);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_room);
 
         code = getIntent().getStringExtra("room_code");
-        if (code == null) code = "NF-002";
+        if (code == null) code = "N109";
         view = findViewById(R.id.roomView);
+
+        findViewById(R.id.btnMyReports).setOnClickListener(v ->
+                startActivity(new Intent(this, MyReportsActivity.class)));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        ReportStore.refresh(this);
+        ReportStore.refresh(this);   // local data first, so the screen shows instantly
+        showRoom();
+
+        // Shared dots from Supabase: open_count > 0 means the facility has an unresolved report
+        ReportsRepository.get(this).getFacilityOpenCounts(
+                new ReportsRepository.Callback<Map<String, Integer>>() {
+                    @Override
+                    public void onSuccess(Map<String, Integer> counts) {
+                        Set<String> ids = new HashSet<>();
+                        String prefix = code + "|";
+                        for (Map.Entry<String, Integer> e : counts.entrySet()) {
+                            if (e.getKey().startsWith(prefix) && e.getValue() > 0) {
+                                ids.add(e.getKey().substring(prefix.length()));
+                            }
+                        }
+                        ReportStore.setReported(ids);
+                        showRoom();
+                    }
+
+                    @Override
+                    public void onError(String message) { /* offline: keep the local dots */ }
+                });
+    }
+
+    private void showRoom() {
         Room room = RoomRepository.get(code);
         if (room == null) { finish(); return; }
 
