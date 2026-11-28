@@ -24,10 +24,9 @@
             </intent-filter>
         </activity>
 
-        <!-- Member 3 (you) -->
+        <!-- Member 3 -->
         <activity android:name=".ui.RoomActivity" android:exported="false" />
         <activity android:name=".ui.ReportFormActivity" android:exported="false" />
-        <activity android:name=".ui.MyReportsActivity" android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

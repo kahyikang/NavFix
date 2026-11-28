@@ -32,6 +32,8 @@ import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
 import java.util.List;
 
+import my.edu.utar.navfix.ui.RoomActivity;
+
 /** Home screen: search, floor switch, interactive floor map, floor overview and room details. */
 public class MainActivity extends AppCompatActivity {
 
@@ -115,7 +117,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // ---------- floors & search ----------
-
     private void showFloor(int floor) {
         btnGround.setChecked(floor == 0);
         btnFirst.setChecked(floor == 1);
@@ -217,8 +218,8 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.coming_soon_directions, Toast.LENGTH_SHORT).show();
         });
         v.findViewById(R.id.btn_report_issue).setOnClickListener(b -> {
-            // TODO: start the Report an Issue screen with room.id pre-filled
-            Toast.makeText(this, R.string.coming_soon_report, Toast.LENGTH_SHORT).show();
+            sheet.dismiss();
+            RoomActivity.open(this, room.id);
         });
 
         sheet = new BottomSheetDialog(this);
@@ -228,7 +229,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // ---------- search result list ----------
-
     private class ResultAdapter extends ArrayAdapter<Room> {
         ResultAdapter() {
             super(MainActivity.this, 0, new ArrayList<>());

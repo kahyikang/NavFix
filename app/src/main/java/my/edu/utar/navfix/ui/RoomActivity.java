@@ -40,9 +40,6 @@ public class RoomActivity extends AppCompatActivity {
         code = getIntent().getStringExtra("room_code");
         if (code == null) code = "N109";
         view = findViewById(R.id.roomView);
-
-        findViewById(R.id.btnMyReports).setOnClickListener(v ->
-                startActivity(new Intent(this, MyReportsActivity.class)));
     }
 
     @Override
