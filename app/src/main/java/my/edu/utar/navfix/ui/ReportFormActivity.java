@@ -23,6 +23,7 @@ import my.edu.utar.navfix.data.AppDatabase;
 import my.edu.utar.navfix.data.Report;
 import my.edu.utar.navfix.data.ReportDao;
 import my.edu.utar.navfix.member4.data.ReportsRepository;
+import my.edu.utar.navfix.member4.ui.MyReportsActivity;
 
 public class ReportFormActivity extends AppCompatActivity {
 
@@ -148,6 +149,13 @@ public class ReportFormActivity extends AppCompatActivity {
                             dao.update(local);
                             Toast.makeText(ReportFormActivity.this, "Report submitted",
                                     Toast.LENGTH_SHORT).show();
+
+                            // Open My Report only after the server accepts the submission.
+                            Intent reportsIntent = new Intent(ReportFormActivity.this,
+                                    MyReportsActivity.class);
+                            reportsIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                    | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                            startActivity(reportsIntent);
                             finish();
                         }
 
