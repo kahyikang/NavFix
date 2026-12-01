@@ -31,55 +31,27 @@ public class NavigationInstructions {
                     graph, current.getId(), next.getId()
             );
 
-            if (edge == null) {
-                continue;
-            }
-
-            // Check floor transition
             if (current.getFloor() != next.getFloor()) {
-
-                String type = edge.getConnectionType();
-
+                String floor = next.getFloor() == 0 ? "Ground Floor" : "First Floor";
+                String type = edge == null ? "" : edge.getConnectionType();
                 if ("STAIRCASE".equalsIgnoreCase(type)) {
-                    instructions.add("Take the stairs to Floor "
-                            + next.getFloor());
-
+                    instructions.add("Take " + current.getName() + " to the " + floor + ".");
                 } else if ("SLOPE".equalsIgnoreCase(type)) {
-                    instructions.add("Use the slope to Floor "
-                            + next.getFloor());
-
+                    instructions.add("Follow the sloped passage to the " + floor + ".");
                 } else {
-                    instructions.add("Move to Floor "
-                            + next.getFloor());
+                    instructions.add("Continue to the " + floor + ".");
                 }
-
                 continue;
             }
 
-            // Check direction using three consecutive nodes
-            if (i + 2 < route.size()) {
-
-                NavigationNode afterNext = route.get(i + 2);
-
-                if (next.getFloor() == afterNext.getFloor()) {
-
-                    double direction = getTurnDirection(
-                            current, next, afterNext
-                    );
-
-                    if (direction > 30) {
-                        instructions.add("Turn right at "
-                                + next.getName());
-
-                    } else if (direction < -30) {
-                        instructions.add("Turn left at "
-                                + next.getName());
-
-                    } else {
-                        instructions.add("Continue straight");
-                    }
-                }
+            String direction = "Continue";
+            if (i > 0 && route.get(i - 1).getFloor() == current.getFloor()) {
+                double turn = getTurnDirection(route.get(i - 1), current, next);
+                if (Math.abs(turn) > 150) direction = "Turn around";
+                else if (turn > 30) direction = "Turn right";
+                else if (turn < -30) direction = "Turn left";
             }
+            instructions.add(direction + " toward " + next.getName() + ".");
         }
 
         NavigationNode destination =
