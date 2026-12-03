@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "verified": false,
+  "floorImages": [
+    {
+      "floor": 0,
+      "image": "plan_ground.png",
+      "width": 1624,
+      "height": 390
+    },
+    {
+      "floor": 1,
+      "image": "plan_first.png",
+      "width": 1636,
+      "height": 408
+    }
+  ],
+  "nodes": [
+    {
+      "id": "N001",
+      "floor": 0,
+      "x": 90,
+      "y": 271,
+      "kind": "ROOM"
+    },
+    {
+      "id": "N002",
+      "floor": 0,
+      "x": 221,
+      "y": 275,
+      "kind": "ROOM"
+    },
+    {
+      "id": "N003",
+      "floor": 0,
+      "x": 346,
+      "y": 274,
+      "kind": "ROOM"
+    },
+    {
+      "id": "N004",
+      "floor": 0,
+      "x": 579,
+      "y": 272,
+      "kind": "ROOM"
+    },
+    {
+      "id": "N005",
+      "floor": 0,
+      "x": 707,
+      "y": 274,
+      "kind": "ROOM"
+    },
+    {
+      "id": "N006",
+      "floor": 0,
+      "x": 832,
+      "y": 275,
+      "kind": "ROOM"
+    },
+    {
+      "id": "N007",
+      "floor": 0,
+      "x": 965,
+      "y": 271,
+      "kind": "ROOM"
+    },
+    {
+      "id": "G_P01",
+      "floor": 0,
+      "x": 90,
+      "y": 250,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P02",
+      "floor": 0,
+      "x": 219,
+      "y": 250,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P03",
+      "floor": 0,
+      "x": 346,
+      "y": 249,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P04",
+      "floor": 0,
+      "x": 578,
+      "y": 247,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P05",
+      "floor": 0,
+      "x": 704,
+      "y": 247,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P06",
+      "floor": 0,
+      "x": 831,
+      "y": 247,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P07",
+      "floor": 0,
+      "x": 964,
+      "y": 250,
+      "kind": "CORRIDOR"
+    }
+  ],
+  "edges": [
+    {
+      "from": "G_P01",
+      "to": "G_P02",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P03",
+      "to": "G_P02",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P01",
+      "to": "N001",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P02",
+      "to": "N002",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P03",
+      "to": "N003",
+      "type": "WALK"
+    }
+  ]
+}

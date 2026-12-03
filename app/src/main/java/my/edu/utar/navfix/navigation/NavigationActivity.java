@@ -23,6 +23,9 @@ import my.edu.utar.navfix.RoomRepository;
 public class NavigationActivity extends AppCompatActivity {
     public static final String EXTRA_DESTINATION_ID = "navfix_destination_id";
     public static final String EXTRA_START_ID = "navfix_start_id";
+    private static final String STATE_STEP = "navfix_saved_step";
+    private static final String STATE_MODE = "navfix_saved_mode";
+    private static final String STATE_FLOOR = "navfix_saved_floor";
 
     private NavigationGraph graph;
     private NavigationManager manager;
@@ -64,7 +67,15 @@ public class NavigationActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_navigation);
 
-        graph = BuildingRouteGraph.create();
+        // Navigation is built only from marked walkable segments, never guessed links.
+        try {
+            graph = MarkedRouteGraph.load(this);
+        } catch (IllegalStateException error) {
+            android.widget.Toast.makeText(this, error.getMessage(),
+                    android.widget.Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         manager = new NavigationManager(graph);
         startId = getIntent().getStringExtra(EXTRA_START_ID);
         destinationId = getIntent().getStringExtra(EXTRA_DESTINATION_ID);
@@ -73,7 +84,7 @@ public class NavigationActivity extends AppCompatActivity {
 
         // The dialog on the map must supply valid room IDs before this page opens.
         if (!manager.setStartingPoint(startId) || !manager.setDestination(destinationId)) {
-            Toast.makeText(this, "Invalid starting point or destination", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "This room is not mapped yet. Add its entrance and paths in the route editor.", Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -102,8 +113,24 @@ public class NavigationActivity extends AppCompatActivity {
             }
         });
 
-        // Start the shortest route immediately; Step-Free recalculates on selection.
-        setMode(false);
+        // Restore the route mode, current step, and its floor after activity recreation.
+        boolean restoreMode = savedInstanceState != null
+                && savedInstanceState.getBoolean(STATE_MODE, false);
+        int restoreStep = savedInstanceState == null ? 0
+                : savedInstanceState.getInt(STATE_STEP, 0);
+        setMode(restoreMode);
+        if (savedInstanceState != null && !steps.isEmpty()) {
+            showStep(Math.min(restoreStep, steps.size() - 1));
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        // Android can recreate a screen when the device rotates or memory is reclaimed.
+        state.putBoolean(STATE_MODE, stepFreeMode);
+        state.putInt(STATE_STEP, currentStep);
+        state.putInt(STATE_FLOOR, currentFloor);
+        super.onSaveInstanceState(state);
     }
 
     private void setMode(boolean stepFree) {
@@ -146,12 +173,18 @@ public class NavigationActivity extends AppCompatActivity {
         }
 
         buildSteps();
-        routeNote.setText("");
-        routeNote.setVisibility(View.GONE);
-        if (usesSlope) {
-            // The floor plans show a slope, but physical accessibility is not verified.
-            routeNote.setText("Slope accessibility has not been verified.");
+        // Keep a safety notice visible until the room entrances and routes are surveyed.
+        if (!MarkedRouteGraph.isVerified()) {
+            routeNote.setText(usesSlope
+                    ? "Example route only. Verify the slope and walking connections on site."
+                    : "Example route only. Verify the marked walking connections on site.");
             routeNote.setVisibility(View.VISIBLE);
+        } else if (usesSlope) {
+            routeNote.setText("Confirm slope suitability for your mobility needs.");
+            routeNote.setVisibility(View.VISIBLE);
+        } else {
+            routeNote.setText("");
+            routeNote.setVisibility(View.GONE);
         }
         showStep(0);
     }
@@ -184,11 +217,11 @@ public class NavigationActivity extends AppCompatActivity {
                 j++;
             }
             NavigationNode end = currentRoute.get(j);
-            String landmark = end.getId().startsWith("SLOPE-") ? "the sloped passage"
-                    : end.getId().startsWith("STAIRS-") ? "the staircase"
+            String landmark = end.getId().contains("SLOPE") ? "the sloped passage"
+                    : end.getId().contains("STAIR") ? "the staircase"
                     : end.getId().equals(destinationId) ? destinationId
                     : "the next corridor junction";
-            steps.add(new RouteStep("Follow the red route towards " + landmark,
+            steps.add(new RouteStep(corridorInstruction(i, j, landmark),
                     floor, end));
             i = j;
         }
@@ -196,6 +229,29 @@ public class NavigationActivity extends AppCompatActivity {
         NavigationNode destination = currentRoute.get(currentRoute.size() - 1);
         steps.add(new RouteStep("Arrive at " + destinationId,
                 destination.getFloor(), destination));
+    }
+
+    // Reuse the teammate's turn-angle approach while keeping one readable step
+    // per corridor section, as shown in the proposal's navigation wireframe.
+    private String corridorInstruction(int fromIndex, int toIndex, String landmark) {
+        String turn = "";
+        for (int i = fromIndex + 1; i < toIndex; i++) {
+            NavigationNode a = currentRoute.get(i - 1);
+            NavigationNode b = currentRoute.get(i);
+            NavigationNode c = currentRoute.get(i + 1);
+            if (a.getFloor() != b.getFloor() || b.getFloor() != c.getFloor()) continue;
+            double ax = b.getX() - a.getX();
+            double ay = b.getY() - a.getY();
+            double bx = c.getX() - b.getX();
+            double by = c.getY() - b.getY();
+            double angle = Math.toDegrees(Math.atan2(ax * by - ay * bx,
+                    ax * bx + ay * by));
+            if (angle > 35.0 && angle < 150.0) { turn = "turn right"; break; }
+            if (angle < -35.0 && angle > -150.0) { turn = "turn left"; break; }
+        }
+        return turn.isEmpty()
+                ? "Follow the red route towards " + landmark
+                : "Follow the red route, " + turn + " towards " + landmark;
     }
 
     private NavigationEdge findEdge(NavigationNode from, NavigationNode to) {

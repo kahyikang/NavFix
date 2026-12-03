@@ -40,6 +40,7 @@ public class FloorMapView extends View {
     private final Paint routeLine = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint routeArrow = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint routeArrowBorder = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint routeMarker = new Paint(Paint.ANTI_ALIAS_FLAG);
     private String selectedId;
     private OnRoomTappedListener tapListener;
     private Runnable viewportListener;
@@ -258,7 +259,7 @@ public class FloorMapView extends View {
 
     // Paint the route after room overlays so the highlighted corridor is clearly visible.
     private void drawRoute(Canvas canvas, float s, float ox, float oy, boolean detailed) {
-        if (route.size() < 2 || routeFloor < 0) return;
+        if (route.isEmpty() || routeFloor < 0) return;
         Path segment = new Path();
         boolean hasSegment = false;
         List<float[]> directionRuns = new ArrayList<>();
@@ -284,15 +285,16 @@ public class FloorMapView extends View {
                 directionRuns.add(new float[]{x1, y1, x2, y2});
             }
         }
-        if (!hasSegment) return;
-        float width = detailed ? 7f : 2.5f;
-        routeBorder.setStrokeWidth(width + (detailed ? 5f : 2f));
-        routeLine.setStrokeWidth(width);
-        canvas.drawPath(segment, routeBorder);
-        canvas.drawPath(segment, routeLine);
+        if (hasSegment) {
+            float width = detailed ? 7f : 2.5f;
+            routeBorder.setStrokeWidth(width + (detailed ? 5f : 2f));
+            routeLine.setStrokeWidth(width);
+            canvas.drawPath(segment, routeBorder);
+            canvas.drawPath(segment, routeLine);
+        }
 
         // Draw filled red arrowheads above the route, pointing towards the destination.
-        if (detailed) {
+        if (detailed && hasSegment) {
             float[] longestRun = null;
             float longestDistance = 0f;
             boolean drewArrow = false;
@@ -311,6 +313,45 @@ public class FloorMapView extends View {
                 drawDirectionArrow(canvas, longestRun);
             }
         }
+        if (detailed) drawRouteMarkers(canvas, s, ox, oy);
+    }
+
+    // Mark the beginning, destination and floor-changing points on the route.
+    // Keep the proposed red arrow line visible underneath these small markers.
+    private void drawRouteMarkers(Canvas canvas, float s, float ox, float oy) {
+        if (route.isEmpty()) return;
+        NavigationNode start = route.get(0);
+        NavigationNode end = route.get(route.size() - 1);
+
+        for (int i = 0; i < route.size() - 1; i++) {
+            NavigationNode from = route.get(i);
+            NavigationNode to = route.get(i + 1);
+            if (from.getFloor() == to.getFloor()) continue;
+            if (from.getFloor() == routeFloor) {
+                drawRouteMarker(canvas, ox + from.getX() * s,
+                        oy + from.getY() * s, 0xFFA95300);
+            }
+            if (to.getFloor() == routeFloor) {
+                drawRouteMarker(canvas, ox + to.getX() * s,
+                        oy + to.getY() * s, 0xFFA95300);
+            }
+        }
+        if (start.getFloor() == routeFloor) {
+            drawRouteMarker(canvas, ox + start.getX() * s,
+                    oy + start.getY() * s, 0xFF087848);
+        }
+        if (end.getFloor() == routeFloor) {
+            drawRouteMarker(canvas, ox + end.getX() * s,
+                    oy + end.getY() * s, 0xFF174CA1);
+        }
+    }
+
+    private void drawRouteMarker(Canvas canvas, float x, float y, int colour) {
+        routeMarker.setStyle(Paint.Style.FILL);
+        routeMarker.setColor(0xFFFFFFFF);
+        canvas.drawCircle(x, y, 12f, routeMarker);
+        routeMarker.setColor(colour);
+        canvas.drawCircle(x, y, 8f, routeMarker);
     }
 
     // Check whether adjoining route edges follow the same direction.

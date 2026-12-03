@@ -14,11 +14,9 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -40,7 +38,6 @@ import java.util.Map;
 
 import my.edu.utar.navfix.ui.RoomActivity;
 import my.edu.utar.navfix.navigation.NavigationActivity;
-import my.edu.utar.navfix.navigation.BuildingRouteGraph;
 import my.edu.utar.navfix.member4.ui.MyReportsActivity;
 import my.edu.utar.navfix.member4.data.ReportsRepository;
 
@@ -284,9 +281,23 @@ public class MainActivity extends AppCompatActivity {
         });
         startButton.setOnClickListener(button -> {
             String startId = roomInput.getText().toString().trim().toUpperCase(Locale.ROOT);
-            if (!BuildingRouteGraph.create().containsNode(startId)
-                    || startId.startsWith("H_") || startId.startsWith("SLOPE-")
-                    || startId.startsWith("STAIRS-")) {
+            // Accept the office code with or without its hyphen, but do not
+            // allow internal corridor-graph node IDs as starting rooms.
+            if (startId.matches("NG[0-9]{3}")
+                    || startId.matches("NF[0-9]{3}[A-D]?")) {
+                startId = startId.substring(0, 2) + "-" + startId.substring(2);
+            }
+            boolean knownRoom = false;
+            for (int floor = 0; floor < 2; floor++) {
+                for (Room candidate : RoomRepository.byFloor(floor)) {
+                    if (candidate.id.equals(startId)
+                            && !candidate.id.startsWith("STAIRS-")) {
+                        knownRoom = true;
+                        break;
+                    }
+                }
+            }
+            if (!knownRoom) {
                 roomInput.setError("Enter a valid room number");
                 return;
             }
