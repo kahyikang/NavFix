@@ -1,0 +1,9 @@
+<resources>
+    <color name="navfix_navy">#0E3A82</color>
+    <color name="navfix_dark">#152743</color>
+    <color name="navfix_muted">#66758C</color>
+    <color name="navfix_pale">#E8F0FD</color>
+    <color name="navfix_background">#F6F8FC</color>
+    <color name="navfix_white">#FFFFFF</color>
+    <color name="navfix_border">#D9E2EF</color>
+</resources>

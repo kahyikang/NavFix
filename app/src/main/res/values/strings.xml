@@ -1,3 +1,30 @@
 <resources>
     <string name="app_name">NavFix</string>
+    <string name="home_title">FICT Block N</string>
+    <string name="home_subtitle">UTAR Kampar</string>
+    <string name="search_hint">Search room, lecturer or facility</string>
+    <string name="ground_floor">Ground Floor</string>
+    <string name="first_floor">First Floor</string>
+    <string name="issue_reported">Issue Reported</string>
+    <string name="floor_overview">Floor overview</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_reports">Reports</string>
+    <string name="search_by_category">Search by category</string>
+    <string name="matching_one">%d matching result</string>
+    <string name="matching_many">%d matching results</string>
+    <string name="no_results">No matching results</string>
+    <string name="label_floor">Floor</string>
+    <string name="label_type">Type</string>
+    <string name="label_detail">Detail</string>
+    <string name="label_lecturer">Lecturer</string>
+    <string name="label_status">Status</string>
+    <string name="no_issues">No reported issues</string>
+    <string name="issue_one">1 reported issue</string>
+    <string name="issue_many">%d reported issues</string>
+    <string name="get_directions">Get Directions</string>
+    <string name="report_issue">Report an Issue</string>
+    <string name="coming_soon_directions">Get Directions is not available yet</string>
+    <string name="coming_soon_report">Report an Issue is not available yet</string>
+    <string name="coming_soon_reports">Reports is not available yet</string>
+    <string name="floor_map_desc">Interactive floor map. Pinch to zoom and drag to move.</string>
 </resources>

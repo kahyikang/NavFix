@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/navfix_white"
+    android:paddingHorizontal="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/route_back"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:text="‹"
+            android:contentDescription="Back to floor map"
+            android:textSize="34sp"
+            android:textColor="@color/navfix_dark" />
+
+        <TextView
+            android:id="@+id/route_destination"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="N004 → N109"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="@color/navfix_dark" />
+
+        <Space android:layout_width="48dp" android:layout_height="1dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/route_mode_shortest_button"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:text="Shortest"
+            android:textAllCaps="false"
+            app:cornerRadius="7dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/route_mode_stepfree_button"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="Step-Free"
+            android:textAllCaps="false"
+            app:cornerRadius="7dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="66dp"
+        android:layout_marginTop="8dp"
+        android:padding="12dp"
+        android:orientation="vertical"
+        android:background="@drawable/navfix_member4_header">
+
+        <TextView
+            android:id="@+id/route_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Directions"
+            android:maxLines="3"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/route_caution"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#F6E6BA"
+            android:textSize="11sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_map_border">
+
+        <my.edu.utar.navfix.FloorMapView
+            android:id="@+id/route_floor_map"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Floor map with red navigation arrows" />
+
+        <TextView
+            android:id="@+id/route_floor_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="7dp"
+            android:padding="7dp"
+            android:text="Ground Floor"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:textColor="@color/navfix_navy"
+            android:background="@drawable/navfix_member4_card" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="8dp">
+
+        <TextView
+            android:id="@+id/route_previous"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/navfix_route_previous"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:text="Previous"
+            android:textColor="@color/navfix_navy"
+            android:textSize="14sp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/route_step_count"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:minWidth="65dp"
+            android:gravity="center"
+            android:text="Step 1 / 4"
+            android:textColor="@color/navfix_dark"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/route_next"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/navfix_route_next"
+            android:gravity="center"
+            android:paddingEnd="16dp"
+            android:text="Next"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+</LinearLayout>
