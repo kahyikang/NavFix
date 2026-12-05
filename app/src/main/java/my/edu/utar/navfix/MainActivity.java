@@ -14,9 +14,12 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.AutoCompleteTextView;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,13 +34,20 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import my.edu.utar.navfix.ui.RoomActivity;
 import my.edu.utar.navfix.navigation.NavigationActivity;
+import my.edu.utar.navfix.navigation.MarkedRouteGraph;
+import my.edu.utar.navfix.navigation.NavigationGraph;
+import my.edu.utar.navfix.navigation.NavigationEdge;
 import my.edu.utar.navfix.member4.ui.MyReportsActivity;
 import my.edu.utar.navfix.member4.data.ReportsRepository;
 
@@ -268,48 +278,158 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    // Ask for a known starting room while the user is still on the floor map.
+    // The starting-room picker accepts only an actual room chosen from its suggestions.
+    // A typed but unselected value never enables Start Navigate.
     private void showStartingPointDialog(String destinationId) {
+        final List<Room> mappedRooms;
+        try {
+            // Use exactly the graph that NavigationActivity uses, including disabled edges.
+            NavigationGraph graph = MarkedRouteGraph.load(this);
+            mappedRooms = getReachableRooms(graph, destinationId);
+        } catch (IllegalStateException error) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Navigation unavailable")
+                    .setMessage(error.getMessage())
+                    .setPositiveButton("OK", null)
+                    .show();
+            return;
+        }
+        if (mappedRooms.isEmpty()) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Route not mapped")
+                    .setMessage("No connected starting rooms were found for " + destinationId
+                            + ". Add the missing corridor and room-door connections in the route editor.")
+                    .setPositiveButton("OK", null)
+                    .show();
+            return;
+        }
+
         View popup = LayoutInflater.from(this).inflate(R.layout.dialog_navfix_starting_point, null);
-        EditText roomInput = popup.findViewById(R.id.dialog_start_room);
+        AutoCompleteTextView roomInput = popup.findViewById(R.id.dialog_start_room);
+        // Configure the suggestion popup background in Java; XML has no dropDownBackground attribute.
+        roomInput.setDropDownBackgroundResource(R.drawable.navfix_room_dropdown_background);
         MaterialButton startButton = popup.findViewById(R.id.dialog_start_navigate);
+        final String[] selectedId = {null};
+        startButton.setEnabled(false);
+        startButton.setAlpha(0.5f);
+
+        // Suggestions show room IDs, room names and floors for easy identification.
+        List<String> labels = new ArrayList<>();
+        Map<String, Room> roomsByLabel = new java.util.LinkedHashMap<>();
+        for (Room room : mappedRooms) {
+            String label = room.id + "  ·  " + room.name + " (" + room.floorName() + ")";
+            labels.add(label);
+            roomsByLabel.put(label, room);
+        }
+        ArrayAdapter<String> suggestions = new ArrayAdapter<String>(this,
+                R.layout.item_navfix_starting_room, R.id.navfix_starting_room_label, labels) {
+            @NonNull
+            @Override
+            public View getDropDownView(int position, @Nullable View convertView,
+                                        @NonNull ViewGroup parent) {
+                View row = convertView != null ? convertView : LayoutInflater
+                        .from(MainActivity.this)
+                        .inflate(R.layout.item_navfix_starting_room, parent, false);
+                Room room = roomsByLabel.get(getItem(position));
+                TextView code = row.findViewById(R.id.navfix_starting_room_label);
+                TextView details = row.findViewById(R.id.navfix_starting_room_detail);
+                if (room != null) {
+                    code.setText(room.id);
+                    details.setText(room.name + " · " + room.floorName());
+                }
+                return row;
+            }
+        };
+        roomInput.setAdapter(suggestions);
+        roomInput.setThreshold(1);
+        // Match the popup to the measured input width, including on orientation changes.
+        roomInput.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                              oldLeft, oldTop, oldRight, oldBottom) -> {
+            int width = right - left;
+            if (width > 0 && roomInput.getDropDownWidth() != width) {
+                roomInput.setDropDownWidth(width);
+            }
+        });
+        roomInput.setDropDownHorizontalOffset(0);
+        roomInput.setOnClickListener(v -> roomInput.showDropDown());
+        roomInput.setOnFocusChangeListener((v, focused) -> {
+            if (focused) roomInput.showDropDown();
+        });
+        roomInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
+            @Override public void afterTextChanged(Editable text) {
+                // If the user edits the selected room, force a fresh choice.
+                if (selectedId[0] != null
+                        && !selectedId[0].equalsIgnoreCase(text.toString().trim())) {
+                    selectedId[0] = null;
+                    startButton.setEnabled(false);
+                    startButton.setAlpha(0.5f);
+                }
+            }
+        });
+        roomInput.setOnItemClickListener((parent, row, position, id) -> {
+            String label = (String) parent.getItemAtPosition(position);
+            Room room = roomsByLabel.get(label);
+            if (room == null) return;
+            roomInput.setText(room.id, false);
+            selectedId[0] = room.id;
+            startButton.setEnabled(true);
+            startButton.setAlpha(1f);
+            // Close the keyboard so the full proposal-style popup is visible.
+            InputMethodManager keyboard = (InputMethodManager)
+                    getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (keyboard != null) {
+                keyboard.hideSoftInputFromWindow(roomInput.getWindowToken(), 0);
+            }
+            roomInput.clearFocus();
+        });
+
         AlertDialog dialog = new AlertDialog.Builder(this).setView(popup).create();
         dialog.setOnShowListener(ignored -> {
             if (dialog.getWindow() != null) {
                 dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+                dialog.getWindow().setSoftInputMode(
+                        android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
             }
         });
         startButton.setOnClickListener(button -> {
-            String startId = roomInput.getText().toString().trim().toUpperCase(Locale.ROOT);
-            // Accept the office code with or without its hyphen, but do not
-            // allow internal corridor-graph node IDs as starting rooms.
-            if (startId.matches("NG[0-9]{3}")
-                    || startId.matches("NF[0-9]{3}[A-D]?")) {
-                startId = startId.substring(0, 2) + "-" + startId.substring(2);
-            }
-            boolean knownRoom = false;
-            for (int floor = 0; floor < 2; floor++) {
-                for (Room candidate : RoomRepository.byFloor(floor)) {
-                    if (candidate.id.equals(startId)
-                            && !candidate.id.startsWith("STAIRS-")) {
-                        knownRoom = true;
-                        break;
-                    }
-                }
-            }
-            if (!knownRoom) {
-                roomInput.setError("Enter a valid room number");
-                return;
-            }
-
-            // Open navigation with both endpoints; no additional popup is needed.
+            if (selectedId[0] == null) return;
             Intent intent = new Intent(this, NavigationActivity.class);
-            intent.putExtra(NavigationActivity.EXTRA_START_ID, startId);
+            intent.putExtra(NavigationActivity.EXTRA_START_ID, selectedId[0]);
             intent.putExtra(NavigationActivity.EXTRA_DESTINATION_ID, destinationId);
             dialog.dismiss();
             startActivity(intent);
         });
         dialog.show();
+    }
+
+    // Breadth-first traversal finds every room that has an explicit path to the destination.
+    // No room-to-corridor connection is guessed, and isolated rooms cannot be selected.
+    private List<Room> getReachableRooms(NavigationGraph graph, String destinationId) {
+        if (!graph.containsNode(destinationId)) return new ArrayList<>();
+        Set<String> visited = new HashSet<>();
+        ArrayDeque<String> pending = new ArrayDeque<>();
+        visited.add(destinationId);
+        pending.add(destinationId);
+        while (!pending.isEmpty()) {
+            for (NavigationEdge edge : graph.getEdgesFrom(pending.removeFirst())) {
+                String id = edge.getEndNode().getId();
+                if (visited.add(id)) pending.add(id);
+            }
+        }
+        List<Room> rooms = new ArrayList<>();
+        for (int floor = 0; floor < 2; floor++) {
+            for (Room room : RoomRepository.byFloor(floor)) {
+                // Only actual rooms, never corridor junctions, stairs, or the destination itself.
+                if (visited.contains(room.id) && !room.id.equals(destinationId)
+                        && !room.id.startsWith("STAIRS-")) {
+                    rooms.add(room);
+                }
+            }
+        }
+        rooms.sort(Comparator.comparing(room -> room.id));
+        return rooms;
     }
 
     // ---------- search result list ----------

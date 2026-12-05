@@ -169,6 +169,8 @@ public class NavigationActivity extends AppCompatActivity {
             stepCounter.setText("Step");
             previousButton.setEnabled(false);
             nextButton.setEnabled(false);
+            previousButton.setAlpha(0.45f);
+            nextButton.setAlpha(0.45f);
             return;
         }
 
@@ -275,6 +277,7 @@ public class NavigationActivity extends AppCompatActivity {
         stepCounter.setText("Step " + (index + 1) + " / " + steps.size());
         previousButton.setEnabled(index > 0);
         nextButton.setEnabled(true);
+        nextButton.setAlpha(1f);
         nextButton.setText(index == steps.size() - 1 ? "Done" : "Next");
         previousButton.setAlpha(index > 0 ? 1f : 0.45f);
         if (step.focus != null) {

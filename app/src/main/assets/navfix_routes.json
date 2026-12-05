@@ -66,13 +66,6 @@
       "kind": "ROOM"
     },
     {
-      "id": "G_P01",
-      "floor": 0,
-      "x": 90,
-      "y": 250,
-      "kind": "CORRIDOR"
-    },
-    {
       "id": "G_P02",
       "floor": 0,
       "x": 219,
@@ -97,13 +90,6 @@
       "id": "G_P05",
       "floor": 0,
       "x": 704,
-      "y": 247,
-      "kind": "CORRIDOR"
-    },
-    {
-      "id": "G_P06",
-      "floor": 0,
-      "x": 831,
       "y": 247,
       "kind": "CORRIDOR"
     },
@@ -304,13 +290,6 @@
       "kind": "ROOM"
     },
     {
-      "id": "G_P09",
-      "floor": 0,
-      "x": 764,
-      "y": 148,
-      "kind": "CORRIDOR"
-    },
-    {
       "id": "G_P12",
       "floor": 0,
       "x": 229,
@@ -350,13 +329,6 @@
       "floor": 1,
       "x": 492,
       "y": 154,
-      "kind": "CORRIDOR"
-    },
-    {
-      "id": "F_P03",
-      "floor": 1,
-      "x": 880,
-      "y": 158,
       "kind": "CORRIDOR"
     },
     {
@@ -479,24 +451,10 @@
       "kind": "CORRIDOR"
     },
     {
-      "id": "G_P17",
-      "floor": 0,
-      "x": 1100,
-      "y": 194,
-      "kind": "CORRIDOR"
-    },
-    {
       "id": "G_P18",
       "floor": 0,
       "x": 1496,
       "y": 186,
-      "kind": "CORRIDOR"
-    },
-    {
-      "id": "G_P19",
-      "floor": 0,
-      "x": 34,
-      "y": 151,
       "kind": "CORRIDOR"
     },
     {
@@ -717,13 +675,6 @@
       "kind": "CORRIDOR"
     },
     {
-      "id": "F_P41",
-      "floor": 1,
-      "x": 126,
-      "y": 153,
-      "kind": "CORRIDOR"
-    },
-    {
       "id": "NFT1",
       "floor": 1,
       "x": 99,
@@ -896,13 +847,6 @@
       "floor": 1,
       "x": 1464,
       "y": 124,
-      "kind": "ROOM"
-    },
-    {
-      "id": "NF-022D",
-      "floor": 1,
-      "x": 1536,
-      "y": 147,
       "kind": "ROOM"
     },
     {
@@ -1116,13 +1060,6 @@
       "kind": "CORRIDOR"
     },
     {
-      "id": "G_P21",
-      "floor": 0,
-      "x": 113,
-      "y": 155,
-      "kind": "CORRIDOR"
-    },
-    {
       "id": "NGT1",
       "floor": 0,
       "x": 101,
@@ -1134,13 +1071,6 @@
       "floor": 0,
       "x": 125,
       "y": 107,
-      "kind": "ROOM"
-    },
-    {
-      "id": "OLIVE-0",
-      "floor": 0,
-      "x": 402,
-      "y": 201,
       "kind": "ROOM"
     },
     {
@@ -1156,20 +1086,6 @@
       "x": 894,
       "y": 130,
       "kind": "ROOM"
-    },
-    {
-      "id": "G_P22",
-      "floor": 0,
-      "x": 878,
-      "y": 151,
-      "kind": "CORRIDOR"
-    },
-    {
-      "id": "G_P23",
-      "floor": 0,
-      "x": 896,
-      "y": 242,
-      "kind": "CORRIDOR"
     },
     {
       "id": "G_P24",
@@ -1849,6 +1765,146 @@
       "x": 1490,
       "y": 239,
       "kind": "ROOM"
+    },
+    {
+      "id": "G_P15",
+      "floor": 0,
+      "x": 480,
+      "y": 195,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "OLIVE",
+      "floor": 0,
+      "x": 400,
+      "y": 198,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P19",
+      "floor": 0,
+      "x": 146,
+      "y": 249,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P64",
+      "floor": 0,
+      "x": 92,
+      "y": 250,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P65",
+      "floor": 0,
+      "x": 40,
+      "y": 250,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P66",
+      "floor": 0,
+      "x": 36,
+      "y": 153,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P67",
+      "floor": 0,
+      "x": 103,
+      "y": 156,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P69",
+      "floor": 0,
+      "x": 127,
+      "y": 153,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P70",
+      "floor": 0,
+      "x": 797,
+      "y": 247,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P71",
+      "floor": 0,
+      "x": 835,
+      "y": 247,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P72",
+      "floor": 0,
+      "x": 898,
+      "y": 245,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P73",
+      "floor": 0,
+      "x": 896,
+      "y": 159,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P74",
+      "floor": 0,
+      "x": 864,
+      "y": 159,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P75",
+      "floor": 0,
+      "x": 767,
+      "y": 155,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P76",
+      "floor": 0,
+      "x": 797,
+      "y": 155,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "F_P11",
+      "floor": 1,
+      "x": 868,
+      "y": 151,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "F_P44",
+      "floor": 1,
+      "x": 897,
+      "y": 150,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "F_P45",
+      "floor": 1,
+      "x": 100,
+      "y": 157,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "F_P46",
+      "floor": 1,
+      "x": 136,
+      "y": 157,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P78",
+      "floor": 0,
+      "x": 1095,
+      "y": 184,
+      "kind": "CORRIDOR"
     }
   ],
   "edges": [
@@ -1859,9 +1915,27 @@
       "cost": 280,
       "stepFree": true
     },
-    {"from":"G_STAIR_A","to":"F_STAIR_A","type":"STAIRS","cost":100,"stepFree":false},
-    {"from":"G_STAIR_C","to":"F_STAIR_C","type":"STAIRS","cost":100,"stepFree":false},
-    {"from":"G_STAIR_D","to":"F_STAIR_D","type":"STAIRS","cost":100,"stepFree":false},
+    {
+      "from": "G_STAIR_A",
+      "to": "F_STAIR_A",
+      "type": "STAIRS",
+      "cost": 100,
+      "stepFree": false
+    },
+    {
+      "from": "G_STAIR_C",
+      "to": "F_STAIR_C",
+      "type": "STAIRS",
+      "cost": 100,
+      "stepFree": false
+    },
+    {
+      "from": "G_STAIR_D",
+      "to": "F_STAIR_D",
+      "type": "STAIRS",
+      "cost": 100,
+      "stepFree": false
+    },
     {
       "from": "G_STAIR_B",
       "to": "F_STAIR_B",
@@ -1870,18 +1944,8 @@
       "stepFree": false
     },
     {
-      "from": "G_P01",
-      "to": "G_P02",
-      "type": "WALK"
-    },
-    {
       "from": "G_P03",
       "to": "G_P02",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P01",
-      "to": "N001",
       "type": "WALK"
     },
     {
@@ -1952,26 +2016,6 @@
     {
       "from": "F_P101",
       "to": "F_P06",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P06",
-      "to": "F_P41",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P41",
-      "to": "NFT1",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P41",
-      "to": "NFT2",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P41",
-      "to": "F_P112",
       "type": "WALK"
     },
     {
@@ -2052,31 +2096,6 @@
     {
       "from": "F_P107",
       "to": "N107",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P04",
-      "to": "F_P03",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P109",
-      "to": "F_P03",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P03",
-      "to": "NFT4",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P03",
-      "to": "NFT5",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P03",
-      "to": "F_P108",
       "type": "WALK"
     },
     {
@@ -2287,11 +2306,6 @@
     {
       "from": "F_P27",
       "to": "F_P26",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P26",
-      "to": "NF-022D",
       "type": "WALK"
     },
     {
@@ -2560,48 +2574,8 @@
       "type": "WALK"
     },
     {
-      "from": "G_P05",
-      "to": "G_P06",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P06",
-      "to": "N006",
-      "type": "WALK"
-    },
-    {
       "from": "G_P07",
       "to": "N007",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P01",
-      "to": "G_P19",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P19",
-      "to": "G_STAIR_A",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P19",
-      "to": "G_P21",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P21",
-      "to": "NGT1",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P21",
-      "to": "NGT2",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P21",
-      "to": "G_P12",
       "type": "WALK"
     },
     {
@@ -2625,83 +2599,13 @@
       "type": "WALK"
     },
     {
-      "from": "G_P13",
-      "to": "OLIVE-0",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P14",
-      "to": "OLIVE-0",
-      "type": "WALK"
-    },
-    {
       "from": "G_P14",
       "to": "G_P10",
       "type": "WALK"
     },
     {
       "from": "G_P10",
-      "to": "G_P09",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P10",
       "to": "N010",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P09",
-      "to": "N009",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P09",
-      "to": "G_P22",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P22",
-      "to": "NGT4",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P22",
-      "to": "NGT5",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P06",
-      "to": "G_P09",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P06",
-      "to": "G_P23",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P23",
-      "to": "G_P22",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P23",
-      "to": "G_P07",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P23",
-      "to": "G_P09",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P06",
-      "to": "G_P22",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P22",
-      "to": "G_P08",
       "type": "WALK"
     },
     {
@@ -2712,21 +2616,6 @@
     {
       "from": "G_P07",
       "to": "G_P24",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P24",
-      "to": "G_P17",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P17",
-      "to": "G_STAIR_C",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P17",
-      "to": "G_P25",
       "type": "WALK"
     },
     {
@@ -3247,6 +3136,221 @@
     {
       "from": "F_P24",
       "to": "NFT6",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P14",
+      "to": "G_P15",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P15",
+      "to": "G_P13",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P15",
+      "to": "OLIVE",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P75",
+      "to": "G_P10",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P76",
+      "to": "G_P75",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P76",
+      "to": "G_P70",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P05",
+      "to": "G_P70",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P71",
+      "to": "G_P70",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P71",
+      "to": "N006",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P71",
+      "to": "G_P72",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P72",
+      "to": "G_P07",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P72",
+      "to": "G_P73",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P73",
+      "to": "G_P74",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P76",
+      "to": "G_P74",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P74",
+      "to": "NGT4",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P73",
+      "to": "NGT5",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P08",
+      "to": "G_P73",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P08",
+      "to": "G_P25",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P66",
+      "to": "G_STAIR_A",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P66",
+      "to": "G_P65",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P64",
+      "to": "G_P65",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P64",
+      "to": "N001",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P64",
+      "to": "G_P19",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P19",
+      "to": "G_P02",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P19",
+      "to": "G_P69",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P69",
+      "to": "G_P67",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P67",
+      "to": "G_P66",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P67",
+      "to": "NGT1",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P69",
+      "to": "NGT2",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P69",
+      "to": "G_P12",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P109",
+      "to": "F_P11",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P11",
+      "to": "F_P04",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P44",
+      "to": "F_P108",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P11",
+      "to": "F_P44",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P11",
+      "to": "NFT4",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P44",
+      "to": "NFT5",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P06",
+      "to": "F_P45",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P45",
+      "to": "NFT1",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P45",
+      "to": "F_P46",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P46",
+      "to": "NFT2",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P46",
+      "to": "F_P112",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P25",
+      "to": "G_P78",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P78",
+      "to": "G_P24",
       "type": "WALK"
     }
   ]
