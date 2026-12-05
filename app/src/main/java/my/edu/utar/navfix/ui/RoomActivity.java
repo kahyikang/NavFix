@@ -5,10 +5,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
+
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+
 import my.edu.utar.navfix.R;
 import my.edu.utar.navfix.data.ReportStore;
 import my.edu.utar.navfix.data.RoomRepository;
@@ -21,7 +24,7 @@ public class RoomActivity extends AppCompatActivity {
     private String name;
     private RoomLayoutView view;
 
-    // Homepage calls this with room.id
+    // Open a facility layout only when the selected room has a matching template.
     public static void open(Context c, String roomId, String roomName) {
         if (!RoomRepository.hasLayout(roomId)) {
             Toast.makeText(c, "The facility map for " + roomId + " is not available yet",
@@ -70,7 +73,9 @@ public class RoomActivity extends AppCompatActivity {
                     }
 
                     @Override
-                    public void onError(String message) { /* offline: keep the local dots */ }
+                    public void onError(String message) {
+                        // Keep the local issue dots when the network is unavailable.
+                    }
                 });
     }
 

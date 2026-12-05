@@ -34,6 +34,7 @@ public final class SessionManager {
         accessToken = access;
         refreshToken = refresh;
         userId = uid;
+        // Refresh one minute early to allow for network delays near token expiry.
         expiresAtMs = System.currentTimeMillis() + Math.max(0, expiresInSeconds - 60) * 1000L;
         restored = true;
         context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)

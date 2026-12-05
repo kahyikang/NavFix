@@ -556,13 +556,6 @@
       "kind": "CORRIDOR"
     },
     {
-      "id": "F_P24",
-      "floor": 1,
-      "x": 1510,
-      "y": 311,
-      "kind": "CORRIDOR"
-    },
-    {
       "id": "F_P25",
       "floor": 1,
       "x": 1515,
@@ -847,13 +840,6 @@
       "floor": 1,
       "x": 1464,
       "y": 124,
-      "kind": "ROOM"
-    },
-    {
-      "id": "NF-022",
-      "floor": 1,
-      "x": 1538,
-      "y": 217,
       "kind": "ROOM"
     },
     {
@@ -1242,27 +1228,6 @@
       "kind": "CORRIDOR"
     },
     {
-      "id": "G_P46",
-      "floor": 0,
-      "x": 1568,
-      "y": 300,
-      "kind": "CORRIDOR"
-    },
-    {
-      "id": "G_P47",
-      "floor": 0,
-      "x": 1535,
-      "y": 305,
-      "kind": "CORRIDOR"
-    },
-    {
-      "id": "G_P48",
-      "floor": 0,
-      "x": 1504,
-      "y": 297,
-      "kind": "CORRIDOR"
-    },
-    {
       "id": "G_P49",
       "floor": 0,
       "x": 1504,
@@ -1382,13 +1347,6 @@
       "kind": "ROOM"
     },
     {
-      "id": "NG-042",
-      "floor": 0,
-      "x": 1191,
-      "y": 64,
-      "kind": "ROOM"
-    },
-    {
       "id": "NG-041",
       "floor": 0,
       "x": 1223,
@@ -1414,20 +1372,6 @@
       "floor": 0,
       "x": 1328,
       "y": 64,
-      "kind": "ROOM"
-    },
-    {
-      "id": "NG-044",
-      "floor": 0,
-      "x": 1190,
-      "y": 118,
-      "kind": "ROOM"
-    },
-    {
-      "id": "NG-045",
-      "floor": 0,
-      "x": 1225,
-      "y": 120,
       "kind": "ROOM"
     },
     {
@@ -1590,13 +1534,6 @@
       "x": 1535,
       "y": 216,
       "kind": "ROOM"
-    },
-    {
-      "id": "G_P63",
-      "floor": 0,
-      "x": 1507,
-      "y": 305,
-      "kind": "CORRIDOR"
     },
     {
       "id": "NG-014",
@@ -1774,13 +1711,6 @@
       "kind": "CORRIDOR"
     },
     {
-      "id": "OLIVE",
-      "floor": 0,
-      "x": 400,
-      "y": 198,
-      "kind": "CORRIDOR"
-    },
-    {
       "id": "G_P19",
       "floor": 0,
       "x": 146,
@@ -1904,6 +1834,125 @@
       "floor": 0,
       "x": 1095,
       "y": 184,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P83",
+      "floor": 0,
+      "x": 1540,
+      "y": 307,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P84",
+      "floor": 0,
+      "x": 1569,
+      "y": 305,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "G_P85",
+      "floor": 0,
+      "x": 1507,
+      "y": 306,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "NG-044",
+      "floor": 0,
+      "x": 1193,
+      "y": 116,
+      "kind": "ROOM"
+    },
+    {
+      "id": "NG-045",
+      "floor": 0,
+      "x": 1224,
+      "y": 118,
+      "kind": "ROOM"
+    },
+    {
+      "id": "NG-042",
+      "floor": 0,
+      "x": 1193,
+      "y": 60,
+      "kind": "ROOM"
+    },
+    {
+      "id": "F_P47",
+      "floor": 1,
+      "x": 1509,
+      "y": 310,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "OLIVE-0",
+      "floor": 0,
+      "x": 400,
+      "y": 197,
+      "kind": "ROOM"
+    },
+    {
+      "id": "NF-022",
+      "floor": 1,
+      "x": 1544,
+      "y": 199,
+      "kind": "ROOM"
+    },
+    {
+      "id": "NF-022A",
+      "floor": 1,
+      "x": 1545,
+      "y": 337,
+      "kind": "ROOM"
+    },
+    {
+      "id": "NF-022B",
+      "floor": 1,
+      "x": 1580,
+      "y": 338,
+      "kind": "ROOM"
+    },
+    {
+      "id": "NF-022C",
+      "floor": 1,
+      "x": 1594,
+      "y": 154,
+      "kind": "ROOM"
+    },
+    {
+      "id": "NF-022D",
+      "floor": 1,
+      "x": 1550,
+      "y": 153,
+      "kind": "ROOM"
+    },
+    {
+      "id": "F_P48",
+      "floor": 1,
+      "x": 1546,
+      "y": 312,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "F_P49",
+      "floor": 1,
+      "x": 1572,
+      "y": 313,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "F_P50",
+      "floor": 1,
+      "x": 1594,
+      "y": 183,
+      "kind": "CORRIDOR"
+    },
+    {
+      "id": "F_P52",
+      "floor": 1,
+      "x": 1550,
+      "y": 180,
       "kind": "CORRIDOR"
     }
   ],
@@ -2319,11 +2368,6 @@
       "type": "WALK"
     },
     {
-      "from": "F_P07",
-      "to": "NF-022",
-      "type": "WALK"
-    },
-    {
       "from": "F_P25",
       "to": "NFT7",
       "type": "WALK"
@@ -2331,21 +2375,6 @@
     {
       "from": "F_STAIR_D",
       "to": "F_P07",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P25",
-      "to": "F_P24",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P24",
-      "to": "NF-013",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P24",
-      "to": "F_P23",
       "type": "WALK"
     },
     {
@@ -2654,16 +2683,6 @@
       "type": "WALK"
     },
     {
-      "from": "NG-042",
-      "to": "G_P28",
-      "type": "WALK"
-    },
-    {
-      "from": "NG-042",
-      "to": "NG-044",
-      "type": "WALK"
-    },
-    {
       "from": "G_P28",
       "to": "G_P29",
       "type": "WALK"
@@ -2671,11 +2690,6 @@
     {
       "from": "G_P29",
       "to": "NG-041",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P29",
-      "to": "NG-045",
       "type": "WALK"
     },
     {
@@ -2721,11 +2735,6 @@
     {
       "from": "G_P32",
       "to": "NG-048",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P28",
-      "to": "NG-044",
       "type": "WALK"
     },
     {
@@ -2899,51 +2908,6 @@
       "type": "WALK"
     },
     {
-      "from": "G_P45",
-      "to": "G_P46",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P46",
-      "to": "NG-014",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P46",
-      "to": "G_P47",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P47",
-      "to": "NG-013",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P47",
-      "to": "NG-023",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P47",
-      "to": "G_P63",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P63",
-      "to": "NG-012",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P48",
-      "to": "G_P50",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P63",
-      "to": "G_P50",
-      "type": "WALK"
-    },
-    {
       "from": "G_P50",
       "to": "NGT6",
       "type": "WALK"
@@ -3109,11 +3073,6 @@
       "type": "WALK"
     },
     {
-      "from": "G_P63",
-      "to": "G_P49",
-      "type": "WALK"
-    },
-    {
       "from": "G_P49",
       "to": "NGT7",
       "type": "WALK"
@@ -3124,21 +3083,6 @@
       "type": "WALK"
     },
     {
-      "from": "G_P63",
-      "to": "G_P48",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P63",
-      "to": "NGT6",
-      "type": "WALK"
-    },
-    {
-      "from": "F_P24",
-      "to": "NFT6",
-      "type": "WALK"
-    },
-    {
       "from": "G_P14",
       "to": "G_P15",
       "type": "WALK"
@@ -3146,11 +3090,6 @@
     {
       "from": "G_P15",
       "to": "G_P13",
-      "type": "WALK"
-    },
-    {
-      "from": "G_P15",
-      "to": "OLIVE",
       "type": "WALK"
     },
     {
@@ -3351,6 +3290,126 @@
     {
       "from": "G_P78",
       "to": "G_P24",
+      "type": "WALK"
+    },
+    {
+      "from": "N009",
+      "to": "G_P75",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P83",
+      "to": "NG-013",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P83",
+      "to": "G_P84",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P84",
+      "to": "NG-014",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P84",
+      "to": "G_P45",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P50",
+      "to": "G_P85",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P85",
+      "to": "NG-012",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P85",
+      "to": "G_P83",
+      "type": "WALK"
+    },
+    {
+      "from": "NG-042",
+      "to": "G_P28",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P28",
+      "to": "NG-044",
+      "type": "WALK"
+    },
+    {
+      "from": "G_P29",
+      "to": "NG-045",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P47",
+      "to": "F_P23",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P47",
+      "to": "NF-013",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P47",
+      "to": "F_P25",
+      "type": "WALK"
+    },
+    {
+      "from": "OLIVE-0",
+      "to": "G_P15",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P07",
+      "to": "NF-022",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P50",
+      "to": "NF-022C",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P48",
+      "to": "F_P49",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P49",
+      "to": "NF-022B",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P48",
+      "to": "NF-022A",
+      "type": "WALK"
+    },
+    {
+      "from": "NF-022D",
+      "to": "F_P52",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P52",
+      "to": "F_P50",
+      "type": "WALK"
+    },
+    {
+      "from": "F_P52",
+      "to": "NF-022",
+      "type": "WALK"
+    },
+    {
+      "from": "NF-022",
+      "to": "F_P48",
       "type": "WALK"
     }
   ]

@@ -24,8 +24,6 @@ public class RoomRepository {
     static {
         addGround();
         addFirst();
-
-        // TODO: replace with real counts from the Report an Issue module
     }
 
     private static void addGround() {
@@ -199,7 +197,7 @@ public class RoomRepository {
         return n == null ? 0 : n;
     }
 
-    public static void setIssueCounts(java.util.Map<String, Integer> counts) {
+    public static void setIssueCounts(Map<String, Integer> counts) {
         ISSUES.clear();
         ISSUES.putAll(counts);
     }

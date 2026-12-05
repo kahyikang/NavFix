@@ -1,6 +1,7 @@
 package my.edu.utar.navfix.data;
 
 import android.content.Context;
+
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
@@ -16,7 +17,7 @@ public abstract class AppDatabase extends RoomDatabase {
         if (instance == null) {
             instance = Room.databaseBuilder(context.getApplicationContext(),
                             AppDatabase.class, "navfix.db")
-                    .allowMainThreadQueries()   // OK for small queries in an assignment
+                    .allowMainThreadQueries()   // Existing form screens read and save drafts synchronously.
                     .build();
         }
         return instance;

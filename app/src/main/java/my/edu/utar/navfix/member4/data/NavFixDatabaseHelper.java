@@ -6,14 +6,14 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import my.edu.utar.navfix.member4.AppSettings;
 import my.edu.utar.navfix.member4.model.Report;
 import my.edu.utar.navfix.member4.model.ReportDraft;
 import my.edu.utar.navfix.member4.model.ReportEvent;
 import my.edu.utar.navfix.member4.model.Room;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class NavFixDatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "navfix_member4.db";
@@ -157,6 +157,7 @@ public class NavFixDatabaseHelper extends SQLiteOpenHelper {
 
     public void replaceRemoteReports(List<Report> reports, String reporterId) {
         SQLiteDatabase db = getWritableDatabase();
+        // Replace the cache as one transaction so a failed write keeps the previous data.
         db.beginTransaction();
         try {
             // Remove only the signed-in user's cached reports, not other users' data.

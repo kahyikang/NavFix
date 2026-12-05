@@ -1,7 +1,6 @@
 package my.edu.utar.navfix.member4.ui;
 
 import android.app.Activity;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -10,15 +9,15 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import my.edu.utar.navfix.member4.AppSettings;
-import my.edu.utar.navfix.R;
-import my.edu.utar.navfix.MainActivity;
-import my.edu.utar.navfix.member4.data.ReportsRepository;
-import my.edu.utar.navfix.member4.model.Report;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
+
+import my.edu.utar.navfix.MainActivity;
+import my.edu.utar.navfix.R;
+import my.edu.utar.navfix.member4.data.ReportsRepository;
+import my.edu.utar.navfix.member4.model.Report;
 
 public class MyReportsActivity extends Activity {
     private LinearLayout reportsContainer;
@@ -93,7 +92,6 @@ public class MyReportsActivity extends Activity {
         reportsContainer.removeAllViews();
         message.setText(reports.isEmpty() ? "No submitted reports yet" : "");
         for (Report report : reports) {
-            // A compact list row matches the report cards in Appendix A.2.
             LinearLayout card = UiHelpers.card(this);
             LinearLayout row = new LinearLayout(this);
             row.setGravity(android.view.Gravity.CENTER_VERTICAL);

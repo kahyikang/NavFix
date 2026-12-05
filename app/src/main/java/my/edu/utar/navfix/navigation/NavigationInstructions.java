@@ -5,11 +5,9 @@ import java.util.Collections;
 import java.util.List;
 
 public class NavigationInstructions {
-
     public static List<String> generateInstructions(
             List<NavigationNode> route,
             NavigationGraph graph) {
-
         List<String> instructions = new ArrayList<>();
 
         if (route == null || route.isEmpty() || graph == null) {
@@ -23,31 +21,24 @@ public class NavigationInstructions {
         }
 
         for (int i = 0; i < route.size() - 1; i++) {
-
             NavigationNode current = route.get(i);
             NavigationNode next = route.get(i + 1);
 
-            NavigationEdge edge = findEdge(
-                    graph, current.getId(), next.getId()
-            );
+            NavigationEdge edge = findEdge(graph, current.getId(), next.getId());
 
             if (edge == null) {
                 continue;
             }
 
-            // Check floor transition
             if (current.getFloor() != next.getFloor()) {
-
                 String type = edge.getConnectionType();
 
                 if ("STAIRCASE".equalsIgnoreCase(type)) {
                     instructions.add("Take the stairs to Floor "
                             + next.getFloor());
-
                 } else if ("SLOPE".equalsIgnoreCase(type)) {
                     instructions.add("Use the slope to Floor "
                             + next.getFloor());
-
                 } else {
                     instructions.add("Move to Floor "
                             + next.getFloor());
@@ -56,25 +47,19 @@ public class NavigationInstructions {
                 continue;
             }
 
-            // Check direction using three consecutive nodes
+            // Three consecutive points show whether the route turns at the middle point.
             if (i + 2 < route.size()) {
-
                 NavigationNode afterNext = route.get(i + 2);
 
                 if (next.getFloor() == afterNext.getFloor()) {
-
-                    double direction = getTurnDirection(
-                            current, next, afterNext
-                    );
+                    double direction = getTurnDirection(current, next, afterNext);
 
                     if (direction > 30) {
                         instructions.add("Turn right at "
                                 + next.getName());
-
                     } else if (direction < -30) {
                         instructions.add("Turn left at "
                                 + next.getName());
-
                     } else {
                         instructions.add("Continue straight");
                     }
@@ -82,8 +67,7 @@ public class NavigationInstructions {
             }
         }
 
-        NavigationNode destination =
-                route.get(route.size() - 1);
+        NavigationNode destination = route.get(route.size() - 1);
 
         instructions.add("Arrived at "
                 + destination.getName());
@@ -95,9 +79,7 @@ public class NavigationInstructions {
             NavigationGraph graph,
             String startId,
             String endId) {
-
         for (NavigationEdge edge : graph.getEdgesFrom(startId)) {
-
             if (edge.getEndNode().getId().equals(endId)) {
                 return edge;
             }
@@ -110,7 +92,6 @@ public class NavigationInstructions {
             NavigationNode first,
             NavigationNode middle,
             NavigationNode last) {
-
         double dx1 = middle.getX() - first.getX();
         double dy1 = middle.getY() - first.getY();
 
@@ -119,11 +100,6 @@ public class NavigationInstructions {
 
         double crossProduct = dx1 * dy2 - dy1 * dx2;
 
-        return Math.toDegrees(
-                Math.atan2(
-                        crossProduct,
-                        dx1 * dx2 + dy1 * dy2
-                )
-        );
+        return Math.toDegrees(Math.atan2(crossProduct, dx1 * dx2 + dy1 * dy2));
     }
 }

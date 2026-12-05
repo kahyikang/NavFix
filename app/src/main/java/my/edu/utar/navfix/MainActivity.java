@@ -14,17 +14,15 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.AutoCompleteTextView;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.activity.OnBackPressedCallback;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -38,20 +36,19 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import my.edu.utar.navfix.ui.RoomActivity;
-import my.edu.utar.navfix.navigation.NavigationActivity;
-import my.edu.utar.navfix.navigation.MarkedRouteGraph;
-import my.edu.utar.navfix.navigation.NavigationGraph;
-import my.edu.utar.navfix.navigation.NavigationEdge;
-import my.edu.utar.navfix.member4.ui.MyReportsActivity;
 import my.edu.utar.navfix.member4.data.ReportsRepository;
+import my.edu.utar.navfix.member4.ui.MyReportsActivity;
+import my.edu.utar.navfix.navigation.MarkedRouteGraph;
+import my.edu.utar.navfix.navigation.NavigationActivity;
+import my.edu.utar.navfix.navigation.NavigationEdge;
+import my.edu.utar.navfix.navigation.NavigationGraph;
+import my.edu.utar.navfix.ui.RoomActivity;
 
-/** Home screen: search, floor switch, interactive floor map, floor overview and room details. */
 public class MainActivity extends AppCompatActivity {
 
     private EditText searchInput;
@@ -63,7 +60,6 @@ public class MainActivity extends AppCompatActivity {
 
     private final Bitmap[] plans = new Bitmap[2];
     private int currentFloor = -1;
-    private boolean suppressWatcher = false;
     private Room.Type categoryType;
     private BottomSheetDialog sheet;
 
@@ -109,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
             @Override public void afterTextChanged(Editable s) {
-                if (!suppressWatcher) onQueryChanged(s.toString().trim());
+                onQueryChanged(s.toString().trim());
             }
         });
         searchInput.setOnEditorActionListener((v, actionId, event) -> {
@@ -161,11 +157,13 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     @Override
-                    public void onError(String message) { /* offline: keep the current dots */ }
+                    public void onError(String message) {
+                        // Keep the current issue dots when the network is unavailable.
+                    }
                 });
     }
 
-    // ---------- floors & search ----------
+    // Each floor keeps its own full-resolution plan and selectable rooms.
     private void showFloor(int floor) {
         btnGround.setChecked(floor == 0);
         btnFirst.setChecked(floor == 1);
@@ -177,7 +175,7 @@ public class MainActivity extends AppCompatActivity {
     private Bitmap plan(int floor) {
         if (plans[floor] == null) {
             BitmapFactory.Options opts = new BitmapFactory.Options();
-            opts.inScaled = false;                       // keep the full-resolution plan
+            opts.inScaled = false;
             plans[floor] = BitmapFactory.decodeResource(getResources(),
                     floor == 0 ? R.drawable.plan_ground : R.drawable.plan_first, opts);
         }
@@ -208,7 +206,6 @@ public class MainActivity extends AppCompatActivity {
         mapPanel.setVisibility(results ? View.GONE : View.VISIBLE);
     }
 
-    /** Result tapped: show its floor, outline the room, centre on it and open its details. */
     private void locateRoom(Room room) {
         hideKeyboard();
         showPanel(false);
@@ -222,7 +219,6 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    /** Category tapped / keyboard "search": outline every match on the map. */
     private void showMatchesOnMap(List<Room> matches) {
         hideKeyboard();
         showPanel(false);
@@ -241,7 +237,6 @@ public class MainActivity extends AppCompatActivity {
         searchInput.clearFocus();
     }
 
-    // ---------- room details bottom sheet ----------
     private void showRoomSheet(Room room) {
         if (sheet != null) sheet.dismiss();
         mapView.setSelected(room.id);
@@ -277,13 +272,11 @@ public class MainActivity extends AppCompatActivity {
         sheet.show();
     }
 
-
     // The starting-room picker accepts only an actual room chosen from its suggestions.
-    // A typed but unselected value never enables Start Navigate.
     private void showStartingPointDialog(String destinationId) {
         final List<Room> mappedRooms;
         try {
-            // Use exactly the graph that NavigationActivity uses, including disabled edges.
+            // Use the same enabled connections as the navigation screen.
             NavigationGraph graph = MarkedRouteGraph.load(this);
             mappedRooms = getReachableRooms(graph, destinationId);
         } catch (IllegalStateException error) {
@@ -306,7 +299,6 @@ public class MainActivity extends AppCompatActivity {
 
         View popup = LayoutInflater.from(this).inflate(R.layout.dialog_navfix_starting_point, null);
         AutoCompleteTextView roomInput = popup.findViewById(R.id.dialog_start_room);
-        // Configure the suggestion popup background in Java; XML has no dropDownBackground attribute.
         roomInput.setDropDownBackgroundResource(R.drawable.navfix_room_dropdown_background);
         MaterialButton startButton = popup.findViewById(R.id.dialog_start_navigate);
         final String[] selectedId = {null};
@@ -315,7 +307,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Suggestions show room IDs, room names and floors for easy identification.
         List<String> labels = new ArrayList<>();
-        Map<String, Room> roomsByLabel = new java.util.LinkedHashMap<>();
+        Map<String, Room> roomsByLabel = new LinkedHashMap<>();
         for (Room room : mappedRooms) {
             String label = room.id + "  ·  " + room.name + " (" + room.floorName() + ")";
             labels.add(label);
@@ -376,7 +368,7 @@ public class MainActivity extends AppCompatActivity {
             selectedId[0] = room.id;
             startButton.setEnabled(true);
             startButton.setAlpha(1f);
-            // Close the keyboard so the full proposal-style popup is visible.
+            // Hide the keyboard so the full starting-point popup is visible.
             InputMethodManager keyboard = (InputMethodManager)
                     getSystemService(Context.INPUT_METHOD_SERVICE);
             if (keyboard != null) {
@@ -405,7 +397,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     // Breadth-first traversal finds every room that has an explicit path to the destination.
-    // No room-to-corridor connection is guessed, and isolated rooms cannot be selected.
     private List<Room> getReachableRooms(NavigationGraph graph, String destinationId) {
         if (!graph.containsNode(destinationId)) return new ArrayList<>();
         Set<String> visited = new HashSet<>();
@@ -432,7 +423,6 @@ public class MainActivity extends AppCompatActivity {
         return rooms;
     }
 
-    // ---------- search result list ----------
     private class ResultAdapter extends ArrayAdapter<Room> {
         ResultAdapter() {
             super(MainActivity.this, 0, new ArrayList<>());

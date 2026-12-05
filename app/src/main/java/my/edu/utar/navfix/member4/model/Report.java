@@ -1,7 +1,8 @@
 package my.edu.utar.navfix.member4.model;
 
-import my.edu.utar.navfix.member4.AppSettings;
 import org.json.JSONObject;
+
+import my.edu.utar.navfix.member4.AppSettings;
 
 public class Report {
     public String id = "";
@@ -33,7 +34,7 @@ public class Report {
         return report;
     }
 
-    // Build the JSON body needed when Member 3 submits a facility report.
+    // Send the report fields expected by the Supabase reports table.
     public JSONObject toSubmissionJson() {
         JSONObject result = new JSONObject();
         try {

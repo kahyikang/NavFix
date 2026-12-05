@@ -71,8 +71,7 @@ public class NavigationActivity extends AppCompatActivity {
         try {
             graph = MarkedRouteGraph.load(this);
         } catch (IllegalStateException error) {
-            android.widget.Toast.makeText(this, error.getMessage(),
-                    android.widget.Toast.LENGTH_LONG).show();
+            Toast.makeText(this, error.getMessage(), Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -233,8 +232,7 @@ public class NavigationActivity extends AppCompatActivity {
                 destination.getFloor(), destination));
     }
 
-    // Reuse the teammate's turn-angle approach while keeping one readable step
-    // per corridor section, as shown in the proposal's navigation wireframe.
+    // Use the first clear turn to describe each corridor section in one step.
     private String corridorInstruction(int fromIndex, int toIndex, String landmark) {
         String turn = "";
         for (int i = fromIndex + 1; i < toIndex; i++) {
@@ -248,8 +246,14 @@ public class NavigationActivity extends AppCompatActivity {
             double by = c.getY() - b.getY();
             double angle = Math.toDegrees(Math.atan2(ax * by - ay * bx,
                     ax * bx + ay * by));
-            if (angle > 35.0 && angle < 150.0) { turn = "turn right"; break; }
-            if (angle < -35.0 && angle > -150.0) { turn = "turn left"; break; }
+            if (angle > 35.0 && angle < 150.0) {
+                turn = "turn right";
+                break;
+            }
+            if (angle < -35.0 && angle > -150.0) {
+                turn = "turn left";
+                break;
+            }
         }
         return turn.isEmpty()
                 ? "Follow the red route towards " + landmark

@@ -3,11 +3,6 @@ package my.edu.utar.navfix.member4.remote;
 import android.content.Context;
 import android.net.Uri;
 
-import my.edu.utar.navfix.member4.AppSettings;
-import my.edu.utar.navfix.member4.auth.SessionManager;
-import my.edu.utar.navfix.member4.model.Report;
-import my.edu.utar.navfix.member4.model.ReportEvent;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -15,18 +10,23 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.UnknownHostException;
-import java.net.SocketTimeoutException;
 import java.net.ConnectException;
+import java.net.HttpURLConnection;
+import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.net.URLEncoder;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+
+import my.edu.utar.navfix.member4.AppSettings;
+import my.edu.utar.navfix.member4.auth.SessionManager;
+import my.edu.utar.navfix.member4.model.Report;
+import my.edu.utar.navfix.member4.model.ReportEvent;
 
 public class SupabaseRestClient {
     private static final int CONNECT_TIMEOUT_MS = 10000;
@@ -52,7 +52,8 @@ public class SupabaseRestClient {
     }
 
     // Perform JSON network requests on a worker thread, never on the Android UI thread.
-    private String request(String path, String method, JSONObject body, boolean requiresLogin, boolean returnRepresentation) throws Exception {
+    private String request(String path, String method, JSONObject body,
+                           boolean requiresSession, boolean returnRepresentation) throws Exception {
         HttpURLConnection connection = (HttpURLConnection) new URL(root() + path).openConnection();
         try {
             connection.setRequestMethod(method);
@@ -60,7 +61,7 @@ public class SupabaseRestClient {
             connection.setReadTimeout(READ_TIMEOUT_MS);
             connection.setRequestProperty("apikey", AppSettings.SUPABASE_PUBLISHABLE_KEY);
             connection.setRequestProperty("Accept", "application/json");
-            if (requiresLogin) {
+            if (requiresSession) {
                 connection.setRequestProperty("Authorization", "Bearer " + token());
             }
             if (returnRepresentation) {
@@ -107,8 +108,8 @@ public class SupabaseRestClient {
         }
     }
 
-    // Guest access is created silently on first report action, never during map browsing.
-    // Supabase Authentication > Providers > Anonymous Sign-Ins must be enabled.
+    // Reuse the saved guest identity so reports stay linked to the same user.
+    // Anonymous sign-ins must be enabled in Supabase.
     public void ensureGuestSession(Context context) throws Exception {
         SessionManager session = SessionManager.get();
         session.restore(context);

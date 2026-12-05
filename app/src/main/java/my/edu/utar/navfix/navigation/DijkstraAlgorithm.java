@@ -1,4 +1,3 @@
-
 package my.edu.utar.navfix.navigation;
 
 import java.util.ArrayList;
@@ -34,22 +33,15 @@ public class DijkstraAlgorithm {
         }
 
         if (startId.equals(destinationId)) {
-            return Collections.singletonList(
-                    graph.getNode(startId)
-            );
+            return Collections.singletonList(graph.getNode(startId));
         }
 
         Map<String, Double> distances = new HashMap<>();
         Map<String, String> previousNodes = new HashMap<>();
 
-        PriorityQueue<NodeDistance> queue =
-                new PriorityQueue<>(
-                        Comparator.comparingDouble(
-                                node -> node.distance
-                        )
-                );
+        PriorityQueue<NodeDistance> queue = new PriorityQueue<>(
+                Comparator.comparingDouble(node -> node.distance));
 
-        // Initialize distances
         for (String nodeId : graph.getNodes().keySet()) {
             distances.put(nodeId, Double.POSITIVE_INFINITY);
         }
@@ -57,13 +49,12 @@ public class DijkstraAlgorithm {
         distances.put(startId, 0.0);
         queue.add(new NodeDistance(startId, 0.0));
 
-        // Dijkstra's algorithm
+        // Visit the closest known node first, then improve the distances to its neighbours.
         while (!queue.isEmpty()) {
-
             NodeDistance current = queue.poll();
-
             String currentId = current.nodeId;
 
+            // Ignore an older queue entry if a shorter path to this node was found later.
             if (current.distance > distances.get(currentId)) {
                 continue;
             }
@@ -72,47 +63,32 @@ public class DijkstraAlgorithm {
                 break;
             }
 
-            for (NavigationEdge edge :
-                    graph.getEdgesFrom(currentId)) {
-
-                // Filter inaccessible routes
-                if (stepFreeOnly
-                        && !edge.isStepFreeAccessible()) {
+            for (NavigationEdge edge : graph.getEdgesFrom(currentId)) {
+                // Skip stairs and other inaccessible connections for a step-free route.
+                if (stepFreeOnly && !edge.isStepFreeAccessible()) {
                     continue;
                 }
 
                 String nextId = edge.getEndNode().getId();
-
-                double newDistance =
-                        distances.get(currentId)
-                                + edge.getDistance();
+                double newDistance = distances.get(currentId) + edge.getDistance();
 
                 if (newDistance < distances.get(nextId)) {
-
                     distances.put(nextId, newDistance);
-
                     previousNodes.put(nextId, currentId);
-
-                    queue.add(
-                            new NodeDistance(nextId, newDistance)
-                    );
+                    queue.add(new NodeDistance(nextId, newDistance));
                 }
             }
         }
 
-        // Check whether destination is reachable
-        if (distances.get(destinationId)
-                == Double.POSITIVE_INFINITY) {
+        if (distances.get(destinationId) == Double.POSITIVE_INFINITY) {
             return Collections.emptyList();
         }
 
-        // Reconstruct shortest path
+        // Follow the saved predecessors backwards, then put the route in walking order.
         List<NavigationNode> path = new ArrayList<>();
-
         String currentId = destinationId;
 
         while (currentId != null) {
-
             path.add(graph.getNode(currentId));
 
             if (currentId.equals(startId)) {
@@ -123,7 +99,6 @@ public class DijkstraAlgorithm {
         }
 
         Collections.reverse(path);
-
         return path;
     }
 }

@@ -3,8 +3,8 @@ package my.edu.utar.navfix;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Path;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.view.GestureDetector;
@@ -17,6 +17,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
 import my.edu.utar.navfix.navigation.NavigationNode;
 
 /**
@@ -316,8 +317,7 @@ public class FloorMapView extends View {
         if (detailed) drawRouteMarkers(canvas, s, ox, oy);
     }
 
-    // Mark the beginning, destination and floor-changing points on the route.
-    // Keep the proposed red arrow line visible underneath these small markers.
+    // Mark the start, destination and floor changes above the route line.
     private void drawRouteMarkers(Canvas canvas, float s, float ox, float oy) {
         if (route.isEmpty()) return;
         NavigationNode start = route.get(0);

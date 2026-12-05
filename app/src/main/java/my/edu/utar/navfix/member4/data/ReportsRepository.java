@@ -5,14 +5,6 @@ import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 
-import my.edu.utar.navfix.member4.AppSettings;
-import my.edu.utar.navfix.member4.auth.SessionManager;
-import my.edu.utar.navfix.member4.model.Report;
-import my.edu.utar.navfix.member4.model.ReportDraft;
-import my.edu.utar.navfix.member4.model.ReportEvent;
-import my.edu.utar.navfix.member4.model.Room;
-import my.edu.utar.navfix.member4.remote.SupabaseRestClient;
-
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -22,6 +14,14 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import my.edu.utar.navfix.member4.AppSettings;
+import my.edu.utar.navfix.member4.auth.SessionManager;
+import my.edu.utar.navfix.member4.model.Report;
+import my.edu.utar.navfix.member4.model.ReportDraft;
+import my.edu.utar.navfix.member4.model.ReportEvent;
+import my.edu.utar.navfix.member4.model.Room;
+import my.edu.utar.navfix.member4.remote.SupabaseRestClient;
 
 public class ReportsRepository {
     public interface Callback<T> {
@@ -84,7 +84,7 @@ public class ReportsRepository {
         execute(database::getRooms, callback);
     }
 
-    // Member 3 can call this method to store or edit an unfinished issue report.
+    // Keep unfinished reports locally so they can be edited without internet access.
     public void saveDraft(ReportDraft draft, Callback<Long> callback) {
         execute(() -> database.saveDraft(draft), callback);
     }
@@ -172,7 +172,7 @@ public class ReportsRepository {
         }, callback);
     }
 
-    // This method is the integration point for Member 3's Submit button.
+    // Save locally in demo mode; upload the photo and report in live mode.
     public void submitReport(Report report, Uri photoUri, Callback<Report> callback) {
         execute(() -> {
             if (report.roomId.trim().isEmpty() || report.facilityId.trim().isEmpty()
@@ -239,7 +239,7 @@ public class ReportsRepository {
         }, callback);
     }
 
-    // Member 1 uses room counts to colour rooms with outstanding reports.
+    // Room counts control the issue dots on the building map.
     public void getRoomOpenCounts(Callback<Map<String, Integer>> callback) {
         execute(() -> {
             if (!AppSettings.DEMO_MODE) {
@@ -255,7 +255,7 @@ public class ReportsRepository {
         }, callback);
     }
 
-    // Member 3 uses facility counts to highlight specific faulty equipment.
+    // Facility counts highlight equipment with outstanding reports.
     public void getFacilityOpenCounts(Callback<Map<String, Integer>> callback) {
         execute(() -> {
             if (!AppSettings.DEMO_MODE) {

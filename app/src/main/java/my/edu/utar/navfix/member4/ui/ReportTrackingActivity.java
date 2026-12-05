@@ -2,28 +2,31 @@ package my.edu.utar.navfix.member4.ui;
 
 import android.app.Activity;
 import android.content.Intent;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import my.edu.utar.navfix.member4.AppSettings;
-import my.edu.utar.navfix.R;
-import my.edu.utar.navfix.MainActivity;
-import my.edu.utar.navfix.member4.data.ReportsRepository;
-import my.edu.utar.navfix.member4.model.Report;
-import my.edu.utar.navfix.member4.model.ReportEvent;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import my.edu.utar.navfix.MainActivity;
+import my.edu.utar.navfix.R;
+import my.edu.utar.navfix.member4.AppSettings;
+import my.edu.utar.navfix.member4.data.ReportsRepository;
+import my.edu.utar.navfix.member4.model.Report;
+import my.edu.utar.navfix.member4.model.ReportEvent;
+
 public class ReportTrackingActivity extends Activity {
     public static final String EXTRA_REPORT_ID = "navfix_report_id";
-    private static final String[] STAGES = {AppSettings.PENDING, AppSettings.UNDER_REVIEW, AppSettings.IN_PROGRESS, AppSettings.RESOLVED};
+    private static final String[] STAGES = {
+            AppSettings.PENDING, AppSettings.UNDER_REVIEW,
+            AppSettings.IN_PROGRESS, AppSettings.RESOLVED
+    };
     private ReportsRepository repository;
     private String reportId;
     private LinearLayout timeline;
@@ -108,7 +111,7 @@ public class ReportTrackingActivity extends Activity {
         status.setBackground(UiHelpers.background(UiHelpers.statusBackground(report.status), 9, this));
     }
 
-    // Render the compact four-step vertical timeline from the proposal wireframe.
+    // Only statuses present in the saved history are shown as completed.
     private void showTimeline(List<ReportEvent> events) {
         timeline.removeAllViews();
         Map<String, String> actualTimes = new HashMap<>();

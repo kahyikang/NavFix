@@ -1,12 +1,16 @@
 package my.edu.utar.navfix.ui;
 
 import android.content.Context;
-import android.graphics.*;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
+
 import androidx.core.content.ContextCompat;
+
 import my.edu.utar.navfix.model.Facility;
 import my.edu.utar.navfix.model.Room;
 
@@ -26,7 +30,7 @@ public class RoomLayoutView extends View {
 
     public void setRoom(Room room) {
         this.room = room;
-        this.background = ContextCompat.getDrawable(getContext(), room.drawableRes);
+        background = ContextCompat.getDrawable(getContext(), room.drawableRes);
         requestLayout();
         invalidate();
     }
@@ -37,8 +41,9 @@ public class RoomLayoutView extends View {
     protected void onMeasure(int wSpec, int hSpec) {
         int w = MeasureSpec.getSize(wSpec);
         float ratio = 1f;
-        if (background != null && background.getIntrinsicHeight() > 0)
+        if (background != null && background.getIntrinsicHeight() > 0) {
             ratio = (float) background.getIntrinsicWidth() / background.getIntrinsicHeight();
+        }
         setMeasuredDimension(w, Math.round(w / ratio));
     }
 
@@ -72,5 +77,8 @@ public class RoomLayoutView extends View {
         return true;
     }
 
-    @Override public boolean performClick() { return super.performClick(); }
+    @Override
+    public boolean performClick() {
+        return super.performClick();
+    }
 }

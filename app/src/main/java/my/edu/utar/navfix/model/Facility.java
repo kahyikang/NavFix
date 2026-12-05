@@ -7,7 +7,11 @@ public class Facility {
     public boolean notWorking;
 
     public Facility(String id, String label, float x, float y, float w, float h) {
-        this.id = id; this.label = label;
-        this.x = x; this.y = y; this.w = w; this.h = h;
+        this.id = id;
+        this.label = label;
+        this.x = x;
+        this.y = y;
+        this.w = w;
+        this.h = h;
     }
 }

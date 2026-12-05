@@ -100,10 +100,6 @@ public class NavigationGraphFactory {
         return graph;
     }
 
-    // =================================
-    // ADD LOCATION RANGE
-    // =================================
-
     private static void addRange(
             NavigationGraph graph,
             String prefix,
@@ -116,10 +112,6 @@ public class NavigationGraphFactory {
             addLocation(graph, id, id, floor);
         }
     }
-
-    // =================================
-    // ADD ONE LOCATION
-    // =================================
 
     private static void addLocation(
             NavigationGraph graph,
@@ -140,11 +132,7 @@ public class NavigationGraphFactory {
         graph.addNode(node);
     }
 
-    // =================================
-    // MAP COORDINATES
-    // Original map size: 1542 x 385
-    // =================================
-
+    // This original graph uses a 1542 x 385 coordinate system.
     private static float[] getCoordinates(String id, int floor) {
 
         if (floor == 0) {
@@ -320,10 +308,6 @@ public class NavigationGraphFactory {
         return new float[]{0, 0};
     }
 
-    // =================================
-    // GROUND FLOOR OFFICE COORDINATES
-    // =================================
-
     private static float[] getGroundOfficeCoordinates(String id) {
 
         int number = Integer.parseInt(id.substring(2));
@@ -367,10 +351,6 @@ public class NavigationGraphFactory {
         return new float[]{0, 0};
     }
 
-    // =================================
-    // FIRST FLOOR OFFICE COORDINATES
-    // =================================
-
     private static float[] getFirstFloorOfficeCoordinates(String id) {
 
         int number = Integer.parseInt(id.substring(2));
@@ -397,10 +377,6 @@ public class NavigationGraphFactory {
 
         return new float[]{0, 0};
     }
-
-    // =================================
-    // GROUND FLOOR CLASSROOM CORRIDOR
-    // =================================
 
     private static void addGroundFloorClassroomCorridor(
             NavigationGraph graph) {
@@ -437,10 +413,6 @@ public class NavigationGraphFactory {
         connectRoom(graph, "G_MAIN_WEST", "G_MAIN_CENTRE");
     }
 
-    // =================================
-    // GROUND FLOOR LABORATORY CORRIDOR
-    // =================================
-
     private static void addGroundFloorLaboratoryCorridor(
             NavigationGraph graph) {
 
@@ -467,10 +439,6 @@ public class NavigationGraphFactory {
         connectRoom(graph, "G_LAB_COR_005", "G_EAST_LANDING");
         connectRoom(graph, "G_EAST_LANDING", "G_MAIN_CENTRE");
     }
-
-    // =================================
-    // GROUND FLOOR OFFICE CORRIDORS
-    // =================================
 
     private static void addGroundFloorOfficeCorridors(
             NavigationGraph graph) {
@@ -520,10 +488,6 @@ public class NavigationGraphFactory {
         connectRoom(graph, "G_OFFICE_WEST", "G_MAIN_CENTRE");
     }
 
-    // =================================
-    // FIRST FLOOR CLASSROOM CORRIDOR
-    // =================================
-
     private static void addFirstFloorClassroomCorridor(
             NavigationGraph graph) {
 
@@ -547,10 +511,6 @@ public class NavigationGraphFactory {
         }
     }
 
-    // =================================
-    // FIRST FLOOR LABORATORY CORRIDOR
-    // =================================
-
     private static void addFirstFloorLaboratoryCorridor(
             NavigationGraph graph) {
 
@@ -573,10 +533,6 @@ public class NavigationGraphFactory {
             connectRoom(graph, roomId, corridorId);
         }
     }
-
-    // =================================
-    // FIRST FLOOR OFFICE CORRIDORS
-    // =================================
 
     private static void addFirstFloorOfficeCorridors(
             NavigationGraph graph) {
@@ -638,10 +594,6 @@ public class NavigationGraphFactory {
         connectRoom(graph, "NFT7", "F_OFFICE_COR_3");
     }
 
-    // =================================
-    // CONNECT OFFICE RANGE
-    // =================================
-
     private static void connectOfficeRange(
             NavigationGraph graph,
             String prefix,
@@ -657,10 +609,6 @@ public class NavigationGraphFactory {
             connectRoom(graph, officeId, corridorId);
         }
     }
-
-    // =================================
-    // CONNECT ROOM / CORRIDOR
-    // =================================
 
     private static void connectRoom(
             NavigationGraph graph,
@@ -678,10 +626,6 @@ public class NavigationGraphFactory {
                 "CORRIDOR"
         );
     }
-
-    // =================================
-    // FLOOR CONNECTIONS
-    // =================================
 
     private static void addFloorConnections(
             NavigationGraph graph) {
@@ -775,10 +719,6 @@ public class NavigationGraphFactory {
                 true, "SLOPE"
         );
     }
-
-    // =================================
-    // CONNECT TWO FLOORS
-    // =================================
 
     private static void connectFloors(
             NavigationGraph graph,

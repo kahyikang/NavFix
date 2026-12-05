@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
 import my.edu.utar.navfix.R;
 import my.edu.utar.navfix.model.Facility;
 import my.edu.utar.navfix.model.FacilityIds;

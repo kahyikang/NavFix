@@ -1,15 +1,20 @@
 package my.edu.utar.navfix.ui;
 
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.*;
-import android.content.Intent;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
 import java.io.File;
@@ -80,7 +85,7 @@ public class ReportFormActivity extends AppCompatActivity {
         ivPhoto = findViewById(R.id.ivPhoto);
         tvPhotoHint = findViewById(R.id.tvPhotoHint);
 
-        // Pre-fill from an existing draft
+        // Reopen the saved draft for this facility, including its local photo.
         draft = dao.findDraft(facilityId);
         if (draft != null) {
             etDescription.setText(draft.description);
@@ -125,7 +130,7 @@ public class ReportFormActivity extends AppCompatActivity {
 
             Report local = save("DRAFT");   // keep a local copy first so nothing is lost
 
-            // Member 4's report model (full name, because both classes are called Report)
+            // The remote model is separate from the local Room database entity.
             my.edu.utar.navfix.member4.model.Report remote =
                     new my.edu.utar.navfix.member4.model.Report();
             remote.roomId = roomCode;
@@ -134,7 +139,7 @@ public class ReportFormActivity extends AppCompatActivity {
             remote.issueType = local.issueType;
             remote.description = local.description;
 
-            // A FileProvider URI, so Member 4's uploader can read the type and bytes
+            // FileProvider lets the uploader read the saved photo's type and contents.
             Uri photoUri = null;
             if (local.photoPath != null) {
                 photoUri = FileProvider.getUriForFile(this,

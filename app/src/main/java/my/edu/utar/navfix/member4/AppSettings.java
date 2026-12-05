@@ -1,10 +1,10 @@
 package my.edu.utar.navfix.member4;
 
 public final class AppSettings {
-    // Keep this true while testing with the local SQLite demonstration database.
+    // Set to true to use the local SQLite demonstration database instead of Supabase.
     public static final boolean DEMO_MODE = false;
 
-    // Live mode requires Supabase tables, RLS policies and Anonymous Sign-Ins enabled.
+    // Live mode requires the backend schema, RLS policies and anonymous sign-ins.
     public static final String SUPABASE_URL = "https://lgrcbdtajstkrffctoqa.supabase.co";
     public static final String SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QM5iGITEQoz0tvA24Q_uDg_5z_1JTEl";
 
